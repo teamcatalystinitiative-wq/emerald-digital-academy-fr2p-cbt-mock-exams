@@ -1,0 +1,3564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review CBT - Financial Regulations FR 2 Mock 2</title>
+  <style>
+:root{
+  --bg:#08150f;
+  --bg-2:#0d2018;
+  --panel:rgba(255,255,255,.08);
+  --panel-2:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12);
+  --text:#ecfff6;
+  --muted:#b6d8c5;
+  --green:#16a34a;
+  --green-2:#22c55e;
+  --emerald:#10b981;
+  --yellow:#fbbf24;
+  --blue:#3b82f6;
+  --danger:#ef4444;
+  --grey:#6b7280;
+  --shadow:0 20px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#06100b 30%,#08150f 100%);color:var(--text)}
+body{min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none}
+.hidden{display:none !important}
+.shell{max-width:1320px;margin:0 auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(34,197,94,.12),rgba(59,130,246,.14));
+  border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.hero h1{margin:0;font-size:clamp(1.6rem,3vw,2.5rem)}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.credit{margin-top:12px;font-size:.95rem;color:#d8fff0}
+.grid{display:grid;gap:20px}
+.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;
+  box-shadow:var(--shadow);backdrop-filter:blur(16px)
+}
+.dashboard{
+  position:sticky;top:12px;z-index:20;display:grid;gap:12px;
+  grid-template-columns:repeat(4,minmax(0,1fr)) auto;
+  align-items:center;margin:16px 0
+}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:82px}
+.metric .label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.metric .value{font-weight:700;font-size:1.05rem;line-height:1.25}
+.timerBox{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25)}
+.finishBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-radius:18px;padding:16px 18px;font-weight:800;min-height:82px;box-shadow:var(--shadow)}
+.finishBtn:disabled{opacity:.5;cursor:not-allowed}
+.questionCard{min-height:400px}
+.questionPrompt{font-size:1.15rem;line-height:1.7;margin:0 0 18px}
+.optionList{display:grid;gap:12px}
+.option{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s ease
+}
+.option:hover{transform:translateY(-1px);background:rgba(255,255,255,.07)}
+.option input{margin-top:4px;accent-color:var(--emerald)}
+.option.selected{border-color:rgba(34,197,94,.55);background:rgba(16,185,129,.12)}
+.navRow{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.navBtn,.ghostBtn,.primaryBtn,.dangerBtn{
+  border-radius:16px;padding:13px 18px;font-weight:700
+}
+.navBtn,.ghostBtn{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.primaryBtn{background:linear-gradient(135deg,var(--emerald),var(--green));color:#fff}
+.dangerBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}
+.palette{position:sticky;top:116px}
+.paletteGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pill{
+  width:100%;aspect-ratio:1;border-radius:14px;font-weight:800;color:#fff;border:1px solid transparent;background:var(--grey)
+}
+.pill.current{background:var(--blue)}
+.pill.answered{background:var(--green)}
+.pill.visited{background:var(--yellow);color:#1f2937}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legendItem{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:999px;background:var(--grey)}
+.dot.visited{background:var(--yellow)}
+.dot.answered{background:var(--green)}
+.dot.current{background:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.authGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:grid;gap:8px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text)
+}
+.notice{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted)}
+.notice strong{color:var(--text)}
+.statusRow{display:flex;flex-wrap:wrap;gap:10px}
+.resultGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.resultMetric{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.resultMetric h3{margin:0;color:var(--muted);font-size:.86rem}
+.resultMetric p{margin:10px 0 0;font-size:1.35rem;font-weight:800}
+.reviewItem{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:14px}
+.reviewItem h4{margin:0 0 12px;font-size:1rem}
+.choiceTag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:.82rem;margin:4px 8px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.choiceTag.correct{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.4)}
+.choiceTag.wrong{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
+.choiceTag.missed{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.4);color:#fde68a}
+.banner{
+  margin-top:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(239,68,68,.3);
+  background:rgba(239,68,68,.12);font-weight:700
+}
+.modalBackdrop{
+  position:fixed;inset:0;background:rgba(3,7,5,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100
+}
+.modal{
+  width:min(560px,100%);background:#0c1d16;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)
+}
+.modal h3{margin-top:0}
+.modalActions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.small{font-size:.88rem;color:var(--muted)}
+.footerNote{padding:16px 0 40px;color:var(--muted);text-align:center}
+.lockView{text-align:center;padding:40px 20px}
+.lockView h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:8px}
+@media (max-width: 1024px){
+  .layout{grid-template-columns:1fr}
+  .palette{position:static}
+}
+@media (max-width: 820px){
+  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finishBtn{grid-column:1/-1}
+  .authGrid,.resultGrid{grid-template-columns:1fr}
+}
+
+/* Mobile-safe patch */
+@media (max-width: 820px){
+  html,body{overflow-x:hidden !important}
+  body{padding-bottom:max(16px, env(safe-area-inset-bottom)) !important}
+  .shell,.container{padding:12px !important;padding-bottom:24px !important}
+  .hero,.card{padding:16px !important;border-radius:20px !important}
+  .layout,.exam-layout,.grid,.authGrid,.resultGrid,.gl-cards,.summary-grid{grid-template-columns:1fr !important}
+  .dashboard,.topbar{position:static !important;top:auto !important;grid-template-columns:1fr !important;align-items:stretch !important}
+  .metric,.timer,.timerBox{min-height:auto !important}
+  .question-card{min-height:auto !important;padding-bottom:18px !important;overflow:visible !important}
+  .questionText,.question-text{font-size:1rem !important;line-height:1.65 !important;word-break:break-word}
+  #optionsBox{display:grid !important;gap:10px !important}
+  .option{padding:12px !important;align-items:flex-start !important}
+  .navRow,.nav-row{position:static !important;display:grid !important;grid-template-columns:1fr !important;gap:10px !important;margin-top:16px !important}
+  .navRow .btn,.nav-row .btn,.navRow button,.nav-row button,.finishBtn,#prevBtn,#nextBtn,#finishBtn{width:100% !important;min-height:48px !important}
+  .palette{position:static !important;top:auto !important;order:2 !important}
+  .pal-grid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  .setup{max-width:none !important}
+  input,select,button{font-size:16px !important}
+}
+@media (max-width: 480px){
+  .shell,.container{padding:10px !important}
+  .hero h1{font-size:1.35rem !important}
+  .questionText,.question-text{font-size:.98rem !important}
+  .pal-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .pal-btn{height:40px !important}
+}
+
+</style>
+  <script>
+window.QUESTION_BANK = {
+  "GL 7-10": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector completes a three-day revenue collection exercise and discovers that part of the revenue collected on the second day was not entered in the revenue register, although the money is physically available. What should the officer do first?",
+      "options": [
+        "Wait until the monthly reconciliation exercise before making adjustments.",
+        "Immediately record the omitted revenue and report the omission through the appropriate channel.",
+        "Return the money to the payers and begin a fresh collection exercise.",
+        "Retain the money separately until an auditor discovers the discrepancy."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Public funds must be promptly and accurately accounted for. Omissions should be corrected and reported immediately."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 7-10",
+      "question": "A cashier receives instructions from a senior officer to make a payment even though the supporting documents are incomplete. The senior officer assures the cashier that the documents will be supplied later. What is the most appropriate action?",
+      "options": [
+        "Process the payment because the instruction came from a superior officer.",
+        "Make the payment if the beneficiary is well known to the ministry.",
+        "Decline processing until the required supporting documents are provided.",
+        "Process half of the payment pending submission of the documents."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Financial procedures require adequate supporting documentation before payment."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 7-10",
+      "question": "An Internal Auditor discovers that one officer collects revenue, keeps the cash, records the transactions, and performs reconciliation. What is the principal concern?",
+      "options": [
+        "Revenue targets may be exceeded.",
+        "The officer's workload may increase.",
+        "Segregation of duties has been compromised.",
+        "Reconciliation may be completed too quickly."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Combining incompatible duties weakens internal controls and increases risk."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 7-10",
+      "question": "A Store Officer notices that several items are missing during stock verification. The officer decides not to report the matter immediately because there is hope the items may still be found. What is the most appropriate assessment?",
+      "options": [
+        "The officer should report the shortage promptly in accordance with regulations.",
+        "The officer should wait until the annual audit.",
+        "The officer should ignore the shortage if the value is small.",
+        "The officer should personally replace the items before reporting."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Losses and deficiencies should be reported promptly for investigation and accountability."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector uses part of the day's collection to purchase fuel needed to transport the remaining revenue to the bank, intending to replace the amount later. Which statement is most accurate?",
+      "options": [
+        "The action is acceptable because it supports government work.",
+        "The action is acceptable if the amount is small.",
+        "The action is acceptable if reported at month end.",
+        "Revenue collected should be accounted for in full and expenditure should follow approved procedures."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Revenue and expenditure processes must remain separate."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 7-10",
+      "question": "A payment voucher has been properly approved, but the certification confirming satisfactory receipt of goods is missing. What should the processing officer do?",
+      "options": [
+        "Proceed because approval has already been obtained.",
+        "Obtain verbal confirmation and continue processing.",
+        "Process the payment if the supplier is a regular contractor.",
+        "Return the voucher for completion of the required certification."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Certification of receipt is an essential payment requirement."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 7-10",
+      "question": "A public officer discovers a cash shortage at the close of business. What should the officer do?",
+      "options": [
+        "Record and report the shortage immediately through the prescribed procedure.",
+        "Wait until the next working day.",
+        "Replace the money privately and keep silent.",
+        "Discuss the matter informally with colleagues first."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Prompt reporting is necessary for accountability and investigation."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor delegates revenue collection responsibilities to a subordinate officer. Who remains accountable for ensuring proper performance of the delegated duty?",
+      "options": [
+        "The subordinate officer only.",
+        "The cashier.",
+        "The Internal Auditor.",
+        "The supervising officer who delegated the responsibility."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Delegation does not remove supervisory responsibility."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 7-10",
+      "question": "During a review, it is discovered that unused official receipt books are kept in an unlocked cabinet accessible to several staff members. Which risk is most significant?",
+      "options": [
+        "Delayed reconciliation.",
+        "Unauthorized use of accountable documents.",
+        "Increased stationery costs.",
+        "Reduced storage space."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Receipt books are accountable documents requiring secure custody."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer notices that a colleague regularly signs financial documents on behalf of an approving officer without written authority. What is the main concern?",
+      "options": [
+        "The documents may be filed incorrectly.",
+        "The practice may undermine authorization controls.",
+        "The process may become too efficient.",
+        "The documents may be processed faster."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Proper authorization is a key financial control."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector delays banking collections for several days because the funds are secured in a locked safe. What is the most appropriate assessment?",
+      "options": [
+        "The arrangement is acceptable because the money is safe.",
+        "Delayed banking may breach prescribed revenue procedures.",
+        "The arrangement is acceptable if approved by colleagues.",
+        "Banking should occur only when collections become substantial."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Prompt banking reduces risk and supports accountability."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer discovers that a payment was made using photocopied supporting documents because the originals could not be found. What is the primary concern?",
+      "options": [
+        "The transaction may not meet documentation requirements.",
+        "The payment amount may be too small.",
+        "The supplier may complain.",
+        "The vote book may be affected."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Adequate supporting documentation is required for accountability."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 7-10",
+      "question": "A cashier receives cash from a payer but becomes distracted and forgets to issue an official receipt immediately. What should be done?",
+      "options": [
+        "Issue the receipt as soon as the omission is discovered and ensure the transaction is properly recorded.",
+        "Ignore the omission if the payer does not complain.",
+        "Issue a handwritten note instead.",
+        "Wait until the next reconciliation exercise."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Revenue collections must be properly receipted and recorded."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 7-10",
+      "question": "A Store Officer allows items to be issued from the store based solely on verbal instructions. What control has been weakened?",
+      "options": [
+        "Revenue control.",
+        "Banking control.",
+        "Authorization control.",
+        "Budget control."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Store issues should be supported by proper authorization."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 7-10",
+      "question": "A public officer discovers an error in a financial record but chooses not to correct it because the amount involved is insignificant. What is the proper position?",
+      "options": [
+        "Small errors need not be corrected.",
+        "The error should be corrected in accordance with established procedures.",
+        "The error should be ignored until audit inspection.",
+        "The error should be corrected only if a loss occurs."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Accuracy in financial records is essential regardless of amount."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector realizes that the total amount collected exceeds the amount recorded in the receipt book. What should be the immediate priority?",
+      "options": [
+        "Identify and account for the discrepancy promptly.",
+        "Reduce future collections.",
+        "Replace the receipt book.",
+        "Suspend all collections indefinitely."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Any discrepancy involving public funds requires immediate attention."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor routinely approves financial documents without reviewing the supporting information. Which control is most affected?",
+      "options": [
+        "Supervisory review control.",
+        "Revenue collection control.",
+        "Storekeeping control.",
+        "Banking control."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Supervisory review is intended to detect errors and irregularities."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 7-10",
+      "question": "A Store Officer discovers damaged government property but delays reporting it because replacement is already being considered. What should have been done?",
+      "options": [
+        "Dispose of the property immediately.",
+        "Report the matter promptly through the prescribed procedure.",
+        "Ignore the matter because replacement is planned.",
+        "Transfer the property to another store."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Damage to government property should be reported promptly."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer processing a payment notices that the amount on the invoice differs from the amount on the payment voucher. What should the officer do?",
+      "options": [
+        "Process the payment based on the higher amount.",
+        "Process the payment based on the lower amount.",
+        "Suspend processing until the discrepancy is resolved.",
+        "Average both figures and proceed."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Discrepancies should be resolved before payment."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer handling public funds argues that accountability rests only with senior management because they approve the transactions. What is the most accurate response?",
+      "options": [
+        "Accountability applies only to Accounting Officers.",
+        "Accountability applies only to finance officers.",
+        "Accountability applies only when a loss occurs.",
+        "Every officer entrusted with public funds bears responsibility for proper stewardship."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Accountability extends to all officers handling public resources."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector receives instructions from a colleague to postpone recording some collections until additional receipts are obtained. What should the Revenue Collector do?",
+      "options": [
+        "Record all collections promptly and completely",
+        "Delay recording until the receipt books are reconciled",
+        "Record only the larger transactions first",
+        "Wait until the monthly return is prepared"
+      ],
+      "correctAnswer": "A",
+      "explanation": "A Revenue Collector cannot wait for reconciliation, month-end review, or external detection before addressing a discrepancy involving public funds. Financial Regulations place immediate responsibility on the officer handling the funds to investigate and account for any difference between cash collected and amounts recorded. Prompt investigation protects government revenue, preserves the audit trail, and reduces the risk of misappropriation."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 7-10",
+      "question": "Revenue collected on Friday remains unbanked on Tuesday, although the money is intact. What is the main concern?",
+      "options": [
+        "The money may earn no interest",
+        "Revenue remittance procedures may have been breached",
+        "The amount collected may be insufficient",
+        "The cashbook may be overused"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Financial Regulations require prompt banking of public revenue. The fact that the money remains intact does not remove the compliance issue arising from delayed remittance, which increases the risk of loss, misuse, or accountability concerns."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 7-10",
+      "question": "A collector issues an official receipt but fails to record the transaction in the revenue register. What control weakness exists?",
+      "options": [
+        "Procurement control failure",
+        "Payment control failure",
+        "Incomplete revenue accounting",
+        "Budgetary weakness"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Issuing an official receipt acknowledges collection of revenue, but the transaction must also be recorded in the revenue register. Failure to record it results in incomplete revenue accounting and weakens the audit trail."
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 7-10",
+      "question": "A newly issued receipt book cannot be located during a routine inspection. What should be the immediate priority?",
+      "options": [
+        "Order replacement receipt books",
+        "Continue revenue collection with another book",
+        "Report and investigate the missing accountable document",
+        "Suspend all revenue collection activities"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Receipt books are accountable documents used to acknowledge receipt of government revenue. When they are kept in an unsecured location accessible to several officers, there is a risk that unauthorized persons may issue receipts, collect revenue fraudulently, conceal collections, or manipulate official records. The greatest risk is therefore unauthorized use of receipt books rather than administrative inconveniences such as delayed reconciliation or increased stationery costs."
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 7-10",
+      "question": "A payer reports that money was collected but no official receipt was issued. What should management determine first?",
+      "options": [
+        "Whether the collection was properly accounted for",
+        "Whether the payer retained evidence",
+        "Whether the amount was substantial",
+        "Whether the officer was on duty"
+      ],
+      "correctAnswer": "A",
+      "explanation": "The immediate concern is accountability for public funds. Management must first establish whether the money collected was recorded and remitted, regardless of whether a receipt was issued."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector uses part of the day's collection to purchase office supplies and intends to refund it later. What is the main issue?",
+      "options": [
+        "Delayed procurement",
+        "Excessive expenditure",
+        "Improper handling of collected revenue",
+        "Weak supervision"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Revenue collected on behalf of government must be accounted for in full. Using part of the collection for any purpose, even temporarily, breaches revenue handling procedures."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 7-10",
+      "question": "During verification, a supervisor notices gaps in receipt number sequences. What should be done?",
+      "options": [
+        "Ignore the gaps if revenue targets are met",
+        "Investigate the missing receipt numbers",
+        "Issue new receipt books immediately",
+        "Suspend revenue collection indefinitely"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Missing receipt numbers may indicate cancelled receipts, lost receipts, or unrecorded collections. The gaps must be investigated to ensure all revenue is properly accounted for."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector discovers an error on an issued receipt. What is the appropriate action?",
+      "options": [
+        "Follow prescribed correction procedures",
+        "Destroy the receipt immediately",
+        "Rewrite the receipt secretly",
+        "Ignore the error"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Errors on accountable documents should be corrected according to established procedures. Destroying, rewriting, or concealing the error may compromise accountability."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 7-10",
+      "question": "A collector delays recording revenue until the end of the week. What is the primary concern?",
+      "options": [
+        "Reduced office space",
+        "Delayed accountability and increased risk of error",
+        "Increased banking charges",
+        "Weak procurement planning"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Revenue should be recorded promptly. Delayed recording increases the risk of omissions, inaccuracies, and difficulties in reconciling collections with records."
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor notices that one officer collects revenue, records it, and performs verification. Which control is weakest?",
+      "options": [
+        "Revenue forecasting",
+        "Expenditure control",
+        "Segregation of duties",
+        "Vote control"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Internal control requires that collection, recording, verification, and reconciliation functions should not be concentrated in one individual. When a single officer performs all these functions, independent checks are removed, increasing the risk that errors, omissions, or fraudulent activities may go undetected. The weakness is therefore a failure of segregation of duties, which is a fundamental internal control principle."
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 7-10",
+      "question": "A cashier receives revenue without verifying the amount stated on the supporting document. What risk arises?",
+      "options": [
+        "Inaccurate revenue accounting",
+        "Excess budgeting",
+        "Overstaffing",
+        "Delayed procurement"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Failure to verify amounts received may result in incorrect recording of revenue, shortages, overstatements, or reconciliation problems."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector discovers a shortage before banking the day's collections. What should be done first?",
+      "options": [
+        "Replace the money personally",
+        "Report and account for the shortage immediately",
+        "Wait for the next audit visit",
+        "Borrow funds temporarily"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Any shortage involving public funds must be reported promptly. Immediate reporting facilitates investigation and ensures proper accountability."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor routinely signs revenue returns prepared by subordinates without checking supporting schedules. What risk is most likely to increase?",
+      "options": [
+        "Undetected errors and irregularities",
+        "Delayed procurement activities",
+        "Excess revenue generation",
+        "Increased stationery consumption"
+      ],
+      "correctAnswer": "A",
+      "explanation": "The purpose of supervisory review is not merely to sign documents but to verify their accuracy, completeness, and compliance with regulations. When a supervisor approves records without examining supporting documents, the control becomes ineffective. Errors, omissions, irregularities, and possible fraud may remain undetected, thereby weakening accountability and financial oversight."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 7-10",
+      "question": "A collector banks revenue promptly but keeps no record of the transaction. What is the major weakness?",
+      "options": [
+        "Lack of supporting accountability records",
+        "Delayed remittance",
+        "Excessive documentation",
+        "Weak procurement practice"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Banking revenue is only part of the process. Proper records must also be maintained to provide evidence of collection, remittance, and accountability."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 7-10",
+      "question": "Two officers independently verify daily collections before banking. What risk is being reduced?",
+      "options": [
+        "Unauthorized expenditure",
+        "Payroll fraud",
+        "Misappropriation of revenue",
+        "Excess budgeting"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Independent verification strengthens internal control and reduces the risk that collected revenue could be diverted, concealed, or incorrectly reported."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 7-10",
+      "question": "Revenue records show ₦500,000 collected, while bank records show ₦450,000 lodged. What should be done?",
+      "options": [
+        "Adjust the records to match the bank",
+        "Ignore the difference if temporary",
+        "Investigate and reconcile the discrepancy",
+        "Wait for the annual audit"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Differences between revenue records and bank lodgements may result from errors, delays, or possible irregularities. Reconciliation helps identify and resolve the cause."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 7-10",
+      "question": "A Revenue Collector keeps official receipts at home for convenience. What is the primary concern?",
+      "options": [
+        "Weak custody of accountable documents",
+        "Delayed banking",
+        "Poor filing system",
+        "Excess stationery usage"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Official receipts are accountable documents and should be kept in secure official custody. Keeping them at home increases the risk of loss, misuse, or unauthorized access."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 7-10",
+      "question": "A collector receives payment but issues a handwritten note instead of an official receipt. What is the compliance issue?",
+      "options": [
+        "Late banking",
+        "Incomplete supervision",
+        "Failure to use prescribed revenue documentation",
+        "Excessive record keeping"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Financial Regulations require the use of approved official receipts when revenue is collected. A handwritten note does not provide the required accountability."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 7-10",
+      "question": "Revenue is fully collected and banked, but reconciliation is never performed. What risk remains?",
+      "options": [
+        "Unidentified errors or discrepancies",
+        "Excess revenue collection",
+        "Delayed procurement",
+        "Weak vote control"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Reconciliation is an essential control that helps detect errors, omissions, shortages, duplicate entries, or other irregularities that may not be obvious from the records alone."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor discovers repeated late banking of collections by the same officer. What is the most appropriate action?",
+      "options": [
+        "Increase the officer's collection target",
+        "Reduce documentation requirements",
+        "Strengthen compliance with banking procedures",
+        "Transfer banking duties to suppliers"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Repeated late banking exposes public funds to unnecessary risk. Management should enforce compliance with established remittance and banking requirements to improve accountability."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer incurs expenditure before obtaining the required approval. What is the main concern?",
+      "options": [
+        "Irregular expenditure may have occurred",
+        "Revenue collection may be delayed",
+        "Banking procedures may be affected",
+        "Store records may become inaccurate"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Public expenditure should be incurred only after obtaining the appropriate authority. Spending first and seeking approval later weakens financial control."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer approves expenditure without confirming that funds are available under the vote. What control may fail?",
+      "options": [
+        "Revenue control",
+        "Vote control",
+        "Storekeeping control",
+        "Banking control"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Vote control ensures expenditure remains within approved budgetary provisions."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 7-10",
+      "question": "A department commits government funds to a purchase without verifying budget provision. What should have been done first?",
+      "options": [
+        "Contact the supplier",
+        "Obtain delivery confirmation",
+        "Verify availability of provision",
+        "Inform Internal Audit"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Before committing government funds, officers should ensure that sufficient provision exists."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor discovers that expenditure has exceeded the approved vote. What is the most immediate concern?",
+      "options": [
+        "Delayed banking",
+        "Weak revenue collection",
+        "Breach of expenditure control",
+        "Incomplete filing"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Exceeding an approved vote undermines budgetary discipline and financial control."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer notices that funds meant for training were used to purchase office furniture. What is the main issue?",
+      "options": [
+        "Misclassification of expenditure",
+        "Delayed retirement",
+        "Revenue shortage",
+        "Weak custody of assets"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Expenditure should be charged to the correct budget head and used for its approved purpose."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 7-10",
+      "question": "A department repeatedly spends close to its approved limit without monitoring the balance. What risk increases?",
+      "options": [
+        "Delayed procurement",
+        "Excess staffing",
+        "Over-commitment of funds",
+        "Duplicate filing"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Failure to monitor balances may lead to expenditure exceeding approved provisions."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 7-10",
+      "question": "Goods have been supplied, but the receiving officer has not confirmed receipt. What should happen before payment?",
+      "options": [
+        "Payment should proceed immediately",
+        "Receipt should be verified",
+        "The supplier should be paid half",
+        "The invoice should be filed"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Verification confirms that government received the goods or services before payment."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer certifies receipt of items that were never delivered. What is the major concern?",
+      "options": [
+        "False certification",
+        "Weak revenue control",
+        "Delayed expenditure",
+        "Incorrect vote coding"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Certification should reflect actual receipt. False certification may lead to financial loss."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 7-10",
+      "question": "A payment file contains an invoice but no evidence that the goods were received. What should be done?",
+      "options": [
+        "Process the payment",
+        "Obtain evidence of receipt",
+        "Reduce the payment amount",
+        "Wait for annual audit"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Payment should be supported by evidence that the goods or services were received."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 7-10",
+      "question": "A supplier requests payment based on a photocopy invoice because the original is unavailable. What should be assessed first?",
+      "options": [
+        "Whether the supplier is reputable",
+        "Whether the amount is small",
+        "Whether documentation requirements are satisfied",
+        "Whether payment is urgent"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The adequacy and authenticity of supporting documentation must be established."
+    },
+    {
+      "id": 51,
+      "gradeLevel": "GL 7-10",
+      "question": "A processing officer notices that a payment voucher lacks one required approval. What should happen?",
+      "options": [
+        "Return it for proper authorization",
+        "Process it immediately",
+        "Ignore the omission",
+        "Submit it directly to audit"
+      ],
+      "correctAnswer": "A",
+      "explanation": "All required approvals must be obtained before payment is processed."
+    },
+    {
+      "id": 52,
+      "gradeLevel": "GL 7-10",
+      "question": "While reviewing payment records, an officer notices two invoices bearing different reference numbers but identical supplier details, dates, amounts, and descriptions. What should be done first?",
+      "options": [
+        "Pay the invoice received first",
+        "Process both invoices because they have different references",
+        "Investigate for possible duplicate claims before payment",
+        "Split the payment between both invoices"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Duplicate invoices or repeated claims can result in duplicate payments and financial loss to government. The appearance of the same invoice more than once should immediately raise suspicion and trigger verification before payment is processed. The officer's responsibility is to investigate the possibility of duplicate payment rather than automatically paying, filing, or splitting the claim."
+    },
+    {
+      "id": 53,
+      "gradeLevel": "GL 7-10",
+      "question": "A supplier insists that payment for a contract has not been received, but records indicate that payment was previously processed. What should be done first?",
+      "options": [
+        "Process another payment to avoid delay",
+        "Verify the payment history and supporting records",
+        "Pay half of the amount pending clarification",
+        "Refer the supplier to the bank"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Once records show that payment has already been made for a claim, any subsequent presentation of the same invoice or claim must be treated as a potential irregularity until verified. The correct action is to investigate the repeat claim, confirm payment history, and establish whether an error, misunderstanding, or attempted duplicate payment has occurred. Immediate payment without verification would expose government funds to risk."
+    },
+    {
+      "id": 54,
+      "gradeLevel": "GL 7-10",
+      "question": "A department intentionally divides one purchase into smaller amounts to avoid approval limits. What is the main concern?",
+      "options": [
+        "Delayed procurement",
+        "Circumvention of financial controls",
+        "Weak banking procedures",
+        "Excess documentation"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Splitting transactions to avoid approval requirements undermines financial regulations."
+    },
+    {
+      "id": 55,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer records a vehicle repair expense under office supplies. What is the issue?",
+      "options": [
+        "Weak revenue accounting",
+        "Delayed reporting",
+        "Incorrect expenditure classification",
+        "Excess procurement"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Expenditure should be classified under the correct budget head for proper reporting."
+    },
+    {
+      "id": 56,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor approves expenditure without reviewing supporting records. What control has weakened?",
+      "options": [
+        "Supervisory review control",
+        "Banking control",
+        "Revenue control",
+        "Stock control"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Supervisory review helps detect errors, omissions, and irregularities."
+    },
+    {
+      "id": 57,
+      "gradeLevel": "GL 7-10",
+      "question": "One officer prepares, approves, and records the same payment transaction. What control weakness exists?",
+      "options": [
+        "Revenue leakage",
+        "Weak segregation of duties",
+        "Delayed retirement",
+        "Excess commitment"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Segregation of duties reduces the risk of fraud and error."
+    },
+    {
+      "id": 58,
+      "gradeLevel": "GL 7-10",
+      "question": "A processing officer discovers an arithmetic error that increases the payment amount. What should be done?",
+      "options": [
+        "Ignore the difference",
+        "Pay and adjust later",
+        "Correct the error before payment",
+        "Refer it to suppliers"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Errors should be corrected before authorization and payment."
+    },
+    {
+      "id": 59,
+      "gradeLevel": "GL 7-10",
+      "question": "A payment is properly authorized, supported, and within approved provision. Which principle has been satisfied?",
+      "options": [
+        "Revenue accountability",
+        "Procurement waiver",
+        "Banking compliance",
+        "Proper expenditure control"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Proper expenditure control requires authorization, documentation, and budgetary provision."
+    },
+    {
+      "id": 60,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor discovers repeated expenditure irregularities in a unit. What should be prioritized?",
+      "options": [
+        "Stronger compliance and monitoring",
+        "Increased office supplies",
+        "Reduced documentation",
+        "Delayed review"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Repeated irregularities often indicate weak compliance and supervision requiring corrective action."
+    },
+    {
+      "id": 61,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer completes an assignment but fails to retire the imprest within the prescribed period. What is the main concern?",
+      "options": [
+        "Delayed accountability for public funds",
+        "Weak revenue collection",
+        "Incorrect vote allocation",
+        "Excess procurement"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Imprests should be retired promptly to ensure accountability and proper financial control."
+    },
+    {
+      "id": 62,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer applies for a fresh imprest while a previous one remains unretired. What should normally happen?",
+      "options": [
+        "The new imprest should be increased",
+        "The outstanding imprest should be addressed first",
+        "The request should be approved automatically",
+        "The imprest should be converted to an advance"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Outstanding imprests should normally be retired before additional imprests are granted."
+    },
+    {
+      "id": 63,
+      "gradeLevel": "GL 7-10",
+      "question": "An imprest holder returns from official duty with an unspent balance. What should be done?",
+      "options": [
+        "Retain it for future assignments",
+        "Share it among team members",
+        "Refund and account for the balance",
+        "Use it for office purchases"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Any unspent balance should be refunded and properly accounted for during retirement."
+    },
+    {
+      "id": 64,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer uses imprest funds for a purpose different from that approved. What is the main issue?",
+      "options": [
+        "Delayed retirement",
+        "Weak supervision",
+        "Excess expenditure",
+        "Misuse of public funds"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Imprest funds should only be used for their approved purpose."
+    },
+    {
+      "id": 65,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer retires an imprest but provides incomplete supporting documents. What should happen?",
+      "options": [
+        "The retirement should be reviewed and completed",
+        "The retirement should be accepted automatically",
+        "The documents should be ignored",
+        "The imprest should be cancelled"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Retirement should be supported by adequate documentation before acceptance."
+    },
+    {
+      "id": 66,
+      "gradeLevel": "GL 7-10",
+      "question": "A supervisor repeatedly approves new imprests without checking previous retirements. What control has weakened?",
+      "options": [
+        "Banking control",
+        "Supervisory control",
+        "Revenue control",
+        "Procurement control"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Supervisors should verify compliance with retirement requirements before approving additional imprests."
+    },
+    {
+      "id": 67,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer cannot account for part of an imprest received. What is the most significant concern?",
+      "options": [
+        "Delayed procurement",
+        "Weak filing",
+        "Failure of accountability",
+        "Vote misclassification"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Every amount received as imprest must be fully accounted for."
+    },
+    {
+      "id": 68,
+      "gradeLevel": "GL 7-10",
+      "question": "An imprest holder lends part of an official imprest to a colleague. What is the main concern?",
+      "options": [
+        "Unauthorized use of imprest funds",
+        "Delayed retirement",
+        "Excess documentation",
+        "Weak budgeting"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Imprests are issued for specific approved purposes and should not be transferred informally."
+    },
+    {
+      "id": 69,
+      "gradeLevel": "GL 7-10",
+      "question": "An officer submits retirement documents but fails to refund the unspent balance. What is the status of the retirement?",
+      "options": [
+        "Fully retired",
+        "Incomplete retirement",
+        "Automatically approved",
+        "Closed after audit"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Retirement is incomplete until any outstanding balance is refunded and accounted for."
+    },
+    {
+      "id": 70,
+      "gradeLevel": "GL 7-10",
+      "question": "An imprest holder discovers an arithmetic error in retirement calculations. What should be done?",
+      "options": [
+        "Ignore the error",
+        "Submit and amend later",
+        "Correct the error before submission",
+        "Seek audit approval first"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Financial records should be accurate before submission."
+    }
+  ],
+  "GL 12-14": [
+    {
+        "id": 1,
+        "gradeLevel": "GL 12-14",
+        "question": "During a routine inspection, an Internal Auditor discovers that revenue collected over three consecutive days was kept in a safe and remitted to the bank only at the end of the week. The officer responsible argues that the funds were secure throughout the period and no loss occurred.\nWhat is the most significant issue?",
+        "options": [
+            "The delay created an unnecessary audit workload.",
+            "The officer should have obtained prior approval from Internal Audit.",
+            "Retention of public funds beyond the prescribed period constitutes a breach of Financial Regulations regardless of whether a loss occurred.",
+            "The funds should have been invested temporarily before remittance."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Financial Regulations emphasize prompt banking and remittance of public funds. Compliance is required regardless of whether a loss eventually occurs."
+    },
+    {
+        "id": 2,
+        "gradeLevel": "GL 12-14",
+        "question": "A Departmental Accountant notices that expenditure under a particular sub-head has nearly exhausted its approved vote. A programme officer insists that a critical activity must proceed immediately.\nWhat should take precedence?",
+        "options": [
+            "The programme officer's operational justification.",
+            "The availability of supporting documents.",
+            "Compliance with vote control requirements.",
+            "Approval by the head of department alone."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Vote control is a fundamental financial control mechanism. Expenditure must not exceed authorized provisions."
+    },
+    {
+        "id": 3,
+        "gradeLevel": "GL 12-14",
+        "question": "An officer receives an imprest for an official assignment. Upon completion, part of the imprest remains unspent. The officer submits retirement documents but delays refunding the balance.\nWhich statement is most accurate?",
+        "options": [
+            "Retirement is complete once receipts are submitted.",
+            "Retirement remains incomplete until the unspent balance is refunded.",
+            "The balance may be retained for future official assignments.",
+            "The balance becomes personal responsibility only after an audit query."
+        ],
+        "correctAnswer": "B",
+        "explanation": "Retirement requires both proper accounting and refund of any unspent balance."
+    },
+    {
+        "id": 4,
+        "gradeLevel": "GL 12-14",
+        "question": "An audit review reveals that one officer collects revenue, records it, prepares bank deposits, performs reconciliation, and maintains custody of receipts.\nWhich internal control principle has been most seriously compromised?",
+        "options": [
+            "Authorization.",
+            "Verification.",
+            "Segregation of duties.",
+            "Vote control."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Combining incompatible functions significantly increases the risk of fraud and error."
+    },
+    {
+        "id": 5,
+        "gradeLevel": "GL 12-14",
+        "question": "A procurement process followed all approval stages. However, investigators later discover that competition was restricted without valid justification.\nWhat is the most appropriate conclusion?",
+        "options": [
+            "Compliance exists because approvals were obtained.",
+            "The procurement remains valid because payment was authorized.",
+            "A fundamental procurement principle was compromised despite procedural approvals.",
+            "No irregularity exists if value for money was achieved."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Compliance requires both procedural and substantive adherence to procurement principles."
+    },
+    {
+        "id": 6,
+        "gradeLevel": "GL 12-14",
+        "question": "A storekeeper discovers shortages during stock verification but delays reporting the matter while attempting to determine the cause independently.\nWhat is the greatest risk arising from the delay?",
+        "options": [
+            "Increased storage costs.",
+            "Reduced staff morale.",
+            "Loss of opportunity for timely investigation and accountability.",
+            "Duplication of records."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Timely reporting is essential for investigation, recovery, and accountability."
+    },
+    {
+        "id": 7,
+        "gradeLevel": "GL 12-14",
+        "question": "A senior officer verbally authorizes expenditure during an emergency situation. Documentation is completed several weeks later.\nWhich principle is most affected?",
+        "options": [
+            "Commitment accounting.",
+            "Prior authorization and audit trail requirements.",
+            "Revenue accounting.",
+            "Asset depreciation."
+        ],
+        "correctAnswer": "B",
+        "explanation": "Proper authorization must be supported by adequate documentation and audit evidence."
+    },
+    {
+        "id": 8,
+        "gradeLevel": "GL 12-14",
+        "question": "An Internal Auditor repeatedly identifies the same control weakness in successive audit reports.\nWhat does this most strongly indicate?",
+        "options": [
+            "Audit procedures are ineffective.",
+            "Excessive audit coverage.",
+            "Weak management response and control environment.",
+            "Budget inadequacy."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Recurring audit findings often reflect failure to implement corrective actions."
+    },
+    {
+        "id": 9,
+        "gradeLevel": "GL 12-14",
+        "question": "Which of the following provides the strongest safeguard against misappropriation of collected revenue?",
+        "options": [
+            "Frequent staff meetings.",
+            "Increased revenue targets.",
+            "Independent verification and prompt banking.",
+            "Quarterly performance reviews."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Independent verification and prompt banking are key preventive controls."
+    },
+    {
+        "id": 10,
+        "gradeLevel": "GL 12-14",
+        "question": "An officer authorizes payment to a supplier despite incomplete supporting documentation because delivery was confirmed verbally.\nWhat is the most appropriate assessment?",
+        "options": [
+            "The action is acceptable because delivery occurred.",
+            "The action is acceptable if the supplier is reputable.",
+            "The action weakens accountability and breaches documentation requirements.",
+            "The action becomes acceptable if approved retrospectively."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Public expenditure must be supported by complete documentation."
+    },
+    {
+        "id": 11,
+        "gradeLevel": "GL 12-14",
+        "question": "An audit query seeks clarification regarding a payment. The responsible officer ignores the query believing that supporting documents already exist in departmental files.\nWhat is the proper expectation?",
+        "options": [
+            "The audit query should automatically lapse.",
+            "The officer must formally respond and provide supporting evidence.",
+            "The Internal Auditor should retrieve the documents independently.",
+            "The query should be transferred to another officer."
+        ],
+        "correctAnswer": "B",
+        "explanation": "Audit queries require timely and formal responses."
+    },
+    {
+        "id": 12,
+        "gradeLevel": "GL 12-14",
+        "question": "A ministry experiences repeated cases of unretired imprests.\nWhich control measure is likely to be most effective?",
+        "options": [
+            "Increasing imprest amounts.",
+            "Eliminating retirement deadlines.",
+            "Restricting further imprest issuance until retirement obligations are met.",
+            "Centralizing all procurement activities."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Restricting further advances encourages compliance."
+    },
+    {
+        "id": 13,
+        "gradeLevel": "GL 12-14",
+        "question": "A cash shortage is discovered during an unannounced verification exercise.\nWhat should be the first priority?",
+        "options": [
+            "Immediate replacement of the officer.",
+            "Recording and reporting the deficiency in accordance with regulations.",
+            "Closing the cash office permanently.",
+            "Suspending all financial operations."
+        ],
+        "correctAnswer": "B",
+        "explanation": "Proper documentation and reporting are essential first steps."
+    },
+    {
+        "id": 14,
+        "gradeLevel": "GL 12-14",
+        "question": "A Director delegates certain financial responsibilities to a subordinate.\nWhich responsibility remains ultimately with the Director?",
+        "options": [
+            "Routine filing.",
+            "Physical custody of all records.",
+            "Accountability for delegated authority.",
+            "Preparation of payment vouchers."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Delegation transfers authority but not ultimate accountability."
+    },
+    {
+        "id": 15,
+        "gradeLevel": "GL 12-14",
+        "question": "An officer discovers that a control procedure delays service delivery and decides to bypass it to improve efficiency.\nWhich principle should guide evaluation of the decision?",
+        "options": [
+            "Administrative convenience overrides compliance.",
+            "Compliance and accountability requirements remain paramount.",
+            "Speed is more important than documentation.",
+            "Efficiency automatically justifies procedural exceptions."
+        ],
+        "correctAnswer": "B",
+        "explanation": "Efficiency cannot justify violation of regulatory controls."
+    },
+    {
+        "id": 16,
+        "gradeLevel": "GL 12-14",
+        "question": "Which situation presents the greatest financial governance risk?",
+        "options": [
+            "Minor delay in filing records.",
+            "Temporary staff shortage.",
+            "Weak oversight combined with concentration of financial responsibilities.",
+            "Delayed staff training."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Weak oversight and concentration of duties create opportunities for fraud and abuse."
+    },
+    {
+        "id": 17,
+        "gradeLevel": "GL 12-14",
+        "question": "A payment was processed within budget limits but outside approved procedures.\nWhich statement is most accurate?",
+        "options": [
+            "Budget compliance alone is sufficient.",
+            "Procedural compliance is unnecessary if funds exist.",
+            "Compliance requires both budgetary and procedural conformity.",
+            "The payment remains valid if no objection is raised."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Financial management requires adherence to both financial limits and procedures."
+    },
+    {
+        "id": 18,
+        "gradeLevel": "GL 12-14",
+        "question": "An officer discovers an apparent fraud but delays reporting it while gathering additional evidence.\nWhat is the major concern?",
+        "options": [
+            "Increased paperwork.",
+            "Reduced operational efficiency.",
+            "Potential compromise of investigation and accountability processes.",
+            "Duplication of audit work."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Delayed reporting may undermine investigations and recovery efforts."
+    },
+    {
+        "id": 19,
+        "gradeLevel": "GL 12-14",
+        "question": "The most effective internal control system is one that:",
+        "options": [
+            "Eliminates all risks.",
+            "Relies exclusively on staff integrity.",
+            "Provides reasonable assurance regarding achievement of objectives and protection of public resources.",
+            "Prevents every procedural error."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Internal controls provide reasonable, not absolute, assurance."
+    },
+    {
+        "id": 20,
+        "gradeLevel": "GL 12-14",
+        "question": "A finance officer complies with the literal wording of a procedure but knowingly acts contrary to its control objective.\nFrom a governance perspective, this conduct is best described as:",
+        "options": [
+            "Fully compliant.",
+            "Technically efficient.",
+            "Contrary to the spirit of accountability and control.",
+            "Acceptable if no financial loss occurs."
+        ],
+        "correctAnswer": "C",
+        "explanation": "Public financial management requires adherence to both the letter and intent of regulations."
+    },
+    {
+        "id": 21,
+        "gradeLevel": "GL 12-14",
+        "question": "According to Financial Regulation 227, by what date must an Accounting Officer submit the annual return of Arrears of Revenue for the period ending 31st December?",
+        "options": [
+            "31st March",
+            "30th April",
+            "31st May",
+            "30th June"
+        ],
+        "correctAnswer": "C",
+        "explanation": "Regulation 227 stipulates that any revenue uncollected by 31st March from the previous year must be reported in a return submitted by 31st May to the Accountant-General and Auditor-General."
+    },
+    {
+        "id": 22,
+        "gradeLevel": "GL 12-14",
+        "question": "Self-Accounting units are required to submit a return to the Accountant-General showing details of all imprests issued and retired. What is the mandatory timeframe for this submission after the close of the financial year?",
+        "options": [
+            "7 days",
+            "14 days",
+            "30 days",
+            "21 days"
+        ],
+        "correctAnswer": "D",
+        "explanation": "Under Regulation 1011 (iii), all self-accounting units must submit their imprest returns within 21 days of the end of the financial year."
+    },
+    {
+        "id": 23,
+        "gradeLevel": "GL 12-14",
+        "question": "Which Treasury Form (TF) is the prescribed document for use as the \"Receipt Book Issue Note\" (RBIN)?",
+        "options": [
+            "TF 131",
+            "TF 146",
+            "TF 147",
+            "TF 153A"
+        ],
+        "correctAnswer": "A",
+        "explanation": "Appendix 8 of the Financial Regulations identifies Treasury Form 131 as the official document for the Receipt Book Issue Note."
+    },
+    {
+        "id": 24,
+        "gradeLevel": "GL 12-14",
+        "question": "What is the required accounting entry for a \"Loss of Cash\" discovered and reported in the current financial year?",
+        "options": [
+            "Debit Revenue and Credit Cash",
+            "Debit Advances Account and Credit the account originally debited",
+            "Charge the loss to the advance account under the authority of a payment voucher",
+            "No adjustment is necessary, but the loss must be registered"
+        ],
+        "correctAnswer": "C",
+        "explanation": "The table of accounting entries in Regulation 2525 specifies that for a loss of cash, the amount must be charged to the advance account under the authority of a payment voucher."
+    },
+    {
+        "id": 25,
+        "gradeLevel": "GL 12-14",
+        "question": "According to Chapter 31, how many days is a public officer allowed to respond to a formal audit query regarding an \"irregular or wrong payment\"?",
+        "options": [
+            "7 days",
+            "21 days",
+            "14 days",
+            "30 days"
+        ],
+        "correctAnswer": "B",
+        "explanation": "Financial Regulation 3106 provides that an officer who makes an irregular or wrong payment shall be given 21 days to offer a satisfactory explanation."
+    },
+    {
+        "id": 26,
+        "gradeLevel": "GL 12-14",
+        "question": "Under the Public Procurement Act, a procuring entity may request proposals for consultancy services without a public newspaper notice if the value is below which threshold?",
+        "options": [
+            "N1,000,000",
+            "N500,000",
+            "N2,500,000",
+            "N5,000,000"
+        ],
+        "correctAnswer": "A",
+        "explanation": "Section 44 (b) of the PPA 2007 (and FR 2951) allows a procuring entity to request proposals from 3–10 consultants without publication if the value of the service is less than one million naira."
+    },
+    {
+        "id": 27,
+        "gradeLevel": "GL 12-14",
+        "question": "According to the Financial Regulations, what is the mandatory retention period for \"Original Receipt Vouchers\" before they can be considered for disposal?",
+        "options": [
+            "Two years",
+            "Five years",
+            "Seven years",
+            "Ten years"
+        ],
+        "correctAnswer": "C",
+        "explanation": "Regulation 1132 (i) (b) categorises Original Receipt Vouchers as documents that must be preserved for seven years."
+    },
+    {
+        "id": 28,
+        "gradeLevel": "GL 12-14",
+        "question": "What is the maximum number of bank accounts a government establishment is allowed to operate without obtaining express approval from the Accountant-General?",
+        "options": [
+            "Two",
+            "Three",
+            "Four",
+            "Five"
+        ],
+        "correctAnswer": "B",
+        "explanation": "Regulation 701 (ii) limits each establishment to three bank accounts: Salary, Overhead Cost, and Revenue Accounts."
+    },
+    {
+        "id": 29,
+        "gradeLevel": "GL 12-14",
+        "question": "An application for virement in respect of funds must be submitted to the Budget Office of the Federation and approval obtained not later than which month of the budget year?",
+        "options": [
+            "Sixth month",
+            "Eighth month",
+            "Ninth month",
+            "Tenth month"
+        ],
+        "correctAnswer": "D",
+        "explanation": "Regulation 316 (ii) stipulates that applications for virement must be submitted and approval obtained not later than the tenth month of the budget year."
+    },
+    {
+        "id": 30,
+        "gradeLevel": "GL 12-14",
+        "question": "A salary advance of one month's basic salary granted on first appointment or transfer must be repaid in not more than how many equal consecutive instalments?",
+        "options": [
+            "Three",
+            "Six",
+            "Nine",
+            "Twelve"
+        ],
+        "correctAnswer": "A",
+        "explanation": "Regulation 1409 (i) states that an advance not exceeding one month’s salary must be repaid in not more than three equal and consecutive monthly instalments."
+    },
+    {
+        "id": 31,
+        "gradeLevel": "GL 12-14",
+        "question": "How often must the Accounting Officer ensure that government stores are inspected and reported upon by a Board of Survey or Stock Verifier?",
+        "options": [
+            "Monthly",
+            "Quarterly",
+            "At least twice a year",
+            "Once every two years"
+        ],
+        "correctAnswer": "C",
+        "explanation": "Regulation 2701 mandates that government stores be regularly inspected and reported upon at least twice a year."
+    },
+    {
+        "id": 32,
+        "gradeLevel": "GL 12-14",
+        "question": "Within how many days must a Sub-Accounting Officer return unpaid vouchers to the Treasury or Cash Office if payment cannot be effected?",
+        "options": [
+            "3 days",
+            "7 days",
+            "14 days",
+            "21 days"
+        ],
+        "correctAnswer": "B",
+        "explanation": "Regulation 624 (referenced in the index) and standard Treasury practice require the return of unpaid vouchers within seven days."
+    },
+    {
+        "id": 33,
+        "gradeLevel": "GL 12-14",
+        "question": "Internal Audit staff in a Federal Ministry in Abuja who are empowered to use official audit stamps must not be below what salary grade level?",
+        "options": [
+            "GL 07",
+            "GL 08",
+            "GL 10",
+            "GL 09"
+        ],
+        "correctAnswer": "D",
+        "explanation": "Regulation 1711 (i) specifies that the rank of staff empowered to use audit stamps shall not be below Grade Level 09 in Abuja."
+    },
+    {
+        "id": 34,
+        "gradeLevel": "GL 12-14",
+        "question": "An Accounting Officer's personal power to surcharge an officer for cash losses up to N50,000 (where no fraud is involved) is limited to officers not above which grade level?",
+        "options": [
+            "GL 08",
+            "GL 09",
+            "GL 10",
+            "GL 12"
+        ],
+        "correctAnswer": "C",
+        "explanation": "Regulation 2502 (i) empowers Accounting Officers to personally surcharge officers for losses up to N50,000, provided the officer is not above Grade Level 10."
+    },
+    {
+        "id": 35,
+        "gradeLevel": "GL 12-14",
+        "question": "Which specific Treasury Form is the prescribed document for the \"Board of Survey Report on Unserviceable Stores, Plant, Buildings or Equipment\"?",
+        "options": [
+            "TF 146",
+            "TF 147",
+            "TF 153A",
+            "TF 157"
+        ],
+        "correctAnswer": "B",
+        "explanation": "Appendix 8 and Regulation 2616 identify Treasury Form 147 as the official form for the Board of Survey Report on unserviceable items."
+    },
+    {
+        "id": 36,
+        "gradeLevel": "GL 12-14",
+        "question": "An Accounting Officer wishes to write off an unserviceable government building within the ministry's premises. What is the maximum original cost or value of the building for which the officer can exercise personal authority for this write-off?",
+        "options": [
+            "N1,000,000",
+            "N500,000",
+            "N200,000",
+            "N2,000,000"
+        ],
+        "correctAnswer": "A",
+        "explanation": "Under Financial Regulation 2609 (a), an Accounting Officer is empowered to personally authorise the write-off of unserviceable buildings provided the original cost or estimated value does not exceed N1,000,000 in any financial year."
+    },
+    {
+        "id": 37,
+        "gradeLevel": "GL 12-14",
+        "question": "According to the Public Procurement Act 2007, what is the mandatory minimum duration for the validity period of a bid if it is not explicitly stated in the tender documents?",
+        "options": [
+            "30 days",
+            "60 days",
+            "90 days",
+            "There is no statutory minimum; it must be specified in the tender documents"
+        ],
+        "correctAnswer": "D",
+        "explanation": "Section 29 (1) of the Public Procurement Act specifies that the period of validity for a bid shall be the period specified in the tender documents. Unlike some other timelines, the Act does not provide a default statutory duration."
+    },
+    {
+        "id": 38,
+        "gradeLevel": "GL 12-14",
+        "question": "A Department has an unspent balance on its recurrent expenditure vote at the close of the financial year. According to Financial Regulation 314, what is the status of this balance for the next financial year?",
+        "options": [
+            "It can be revoted upon application to the Accountant-General",
+            "It lapses at the end of the year and cannot be revoted",
+            "It is automatically carried forward to the first quarter of the new year",
+            "It is transferred to the Development Fund for capital projects"
+        ],
+        "correctAnswer": "B",
+        "explanation": "Financial Regulation 314 explicitly states that an unspent balance on a recurrent expenditure vote cannot be revoted and lapses at the end of the financial year."
+    },
+    {
+        "id": 39,
+        "gradeLevel": "GL 12-14",
+        "question": "An Accounting Officer has received a report from a Board of Enquiry regarding a loss of funds. Within how many days must the officer submit his comments to the Accountant-General and other relevant federal authorities?",
+        "options": [
+            "30 days",
+            "14 days",
+            "45 days",
+            "60 days"
+        ],
+        "correctAnswer": "A",
+        "explanation": "According to Financial Regulation 2539 (i), the Accounting Officer must submit his comments on a Board of Enquiry report within 30 days."
+    },
+    {
+        "id": 40,
+        "gradeLevel": "GL 12-14",
+        "question": "A Sub-Accounting Officer is presented with a payment voucher that was signed by the officer controlling the expenditure some time ago. What is the maximum age of the signed voucher for it to remain valid for payment?",
+        "options": [
+            "One month",
+            "Two months",
+            "Three months",
+            "Six months"
+        ],
+        "correctAnswer": "C",
+        "explanation": "Financial Regulation 612 (c) states that a payment voucher is considered invalid if more than three months (90 days) have elapsed since it was signed by the officer controlling the expenditure."
+    },
+    {
+        "id": 41,
+        "gradeLevel": "GL 12-14",
+        "question": "Revenue is collected and paid into the Internally Generated Revenue (IGR) accounts of an MD",
+        "options": [
+            "By what date must this revenue be transferred to the Consolidated Revenue Fund (CRF)? A. Within 48 hours of collection",
+            "Weekly on every Friday",
+            "On the last business day of the month",
+            "On or before the 15th of the following month"
+        ],
+        "correctAnswer": "D",
+        "explanation": "Financial Regulation 236 mandates that revenue paid into MDA IGR accounts must be transferred to the CRF on or before the 15th day of the month following the month of collection."
+    },
+    {
+        "id": 42,
+        "gradeLevel": "GL 12-14",
+        "question": "Internal Audit staff serving in a Federal Pay Office located outside Abuja are empowered to use official audit stamps. What is the minimum salary grade level required for these staff members?",
+        "options": [
+            "GL 07",
+            "GL 08",
+            "GL 09",
+            "GL 10"
+        ],
+        "correctAnswer": "B",
+        "explanation": "Financial Regulation 1711 (i) specifies that the rank of staff empowered to use audit stamps shall not be below Grade Level 09 in Abuja and Grade Level 08 outside Abuja."
+    },
+    {
+        "id": 43,
+        "gradeLevel": "GL 12-14",
+        "question": "A public officer is granted a salary advance of one month's basic salary on first appointment. According to Financial Regulation 1409 (i), what is the maximum number of equal consecutive instalments allowed for repayment?",
+        "options": [
+            "Six",
+            "Twelve",
+            "Three",
+            "Nine"
+        ],
+        "correctAnswer": "C",
+        "explanation": "Regulation 1409 (i) stipulates that an advance not exceeding one month’s salary must be repaid in not more than three equal and consecutive monthly instalments."
+    },
+    {
+        "id": 44,
+        "gradeLevel": "GL 12-14",
+        "question": "A procurement officer is preparing bid documents for a project requiring a bid security. According to the Public Procurement Act 2007, what is the maximum percentage of the bid price allowed for this security?",
+        "options": [
+            "2%",
+            "5%",
+            "10%",
+            "1%"
+        ],
+        "correctAnswer": "A",
+        "explanation": "Section 26 (1) of the Public Procurement Act and FR 2923 (i) state that the bid security required for procurements exceeding certain thresholds shall not exceed 2% of the bid price."
+    },
+    {
+        "id": 45,
+        "gradeLevel": "GL 12-14",
+        "question": "Which Treasury Form (TF) is the prescribed document for use as the \"Handing Over Certificate\"?",
+        "options": [
+            "TF 146",
+            "TF 148",
+            "TF 147",
+            "TF 153A"
+        ],
+        "correctAnswer": "B",
+        "explanation": "Appendix 8 of the Financial Regulations identifies Treasury Form 148 as the official document for the Handing Over Certificate."
+    },
+    {
+        "id": 46,
+        "gradeLevel": "GL 12-14",
+        "question": "A Ministry intends to apply for a virement to adjust its recurrent expenditure. Approval must be obtained from the Budget Office of the Federation not later than which month of the budget year?",
+        "options": [
+            "Sixth month",
+            "Eighth month",
+            "Ninth month",
+            "Tenth month"
+        ],
+        "correctAnswer": "D",
+        "explanation": "Financial Regulation 316 (ii) stipulates that applications for virement must be submitted and approval obtained not later than the tenth month of the budget year."
+    },
+    {
+        "id": 47,
+        "gradeLevel": "GL 12-14",
+        "question": "A Board of Survey has recommended the destruction of obsolete unused receipts. How many senior officers are required to witness the actual destruction according to the regulations?",
+        "options": [
+            "Two",
+            "One",
+            "Three",
+            "Four"
+        ],
+        "correctAnswer": "C",
+        "explanation": "Financial Regulation 1228 (i) requires that the destruction of obsolete unused receipts be conducted in the presence of three senior officers, two of whom must be from departments other than Finance and Accounts."
+    },
+    {
+        "id": 48,
+        "gradeLevel": "GL 12-14",
+        "question": "The Permanent Board of Survey and Enquiry convenes a panel to investigate a major loss. What is the minimum salary grade level required for an officer to be appointed as the President of this panel?",
+        "options": [
+            "GL 14",
+            "GL 15",
+            "GL 16",
+            "GL 17"
+        ],
+        "correctAnswer": "B",
+        "explanation": "Financial Regulation 2534 (c) states that the President of a panel within the Permanent Board of Survey and Enquiry shall not be below salary grade level 15."
+    },
+    {
+        "id": 49,
+        "gradeLevel": "GL 12-14",
+        "question": "Which specific Treasury Form is the prescribed document for a \"Variation Advice\" used to record changes in an officer’s payroll details?",
+        "options": [
+            "TF 220",
+            "TF 209",
+            "TF 215",
+            "TF 153A"
+        ],
+        "correctAnswer": "A",
+        "explanation": "Appendix 8 and common payroll practice identify Treasury Form 220 as the official form for a Variation Advice."
+    },
+    {
+        "id": 50,
+        "gradeLevel": "GL 12-14",
+        "question": "A public officer is issued a formal audit query for the \"splitting of contracts\" to circumvent tenders procedures. According to Regulation 3116, within how many days must the officer provide a response?",
+        "options": [
+            "5 days",
+            "7 days",
+            "14 days",
+            "21 days"
+        ],
+        "correctAnswer": "D",
+        "explanation": "Financial Regulation 3116 provides that an officer involved in contract splitting shall be given 21 days to offer a formal explanation to a query issued."
+    },
+    {
+        "id": 51,
+        "gradeLevel": "GL 12-14",
+        "question": "According to Financial Regulation 1225, where an officer responsible for receipt and licence leaflets investigates a loss, which official must approve the report before the loss can be published in the Official Gazette?",
+        "options": [
+            "The Auditor-General for the Federation",
+            "The Accountant-General of the Federation",
+            "The Minister of Finance",
+            "The Chairman, Federal Civil Service Commission"
+        ],
+        "correctAnswer": "B",
+        "explanation": ". FR 1225 stipulates that no lost book or leaflet shall be published in an official gazette without the approval of the Accountant-General."
+    },
+    {
+        "id": 52,
+        "gradeLevel": "GL 12-14",
+        "question": "When a cheque issued by a Sub-Accounting Officer remains unpresented to the bank and becomes stale after six months, what is the mandatory first step before writing it back in the Cash Book?",
+        "options": [
+            "Obtain written confirmation of non-payment from the bank",
+            "Obtain a sworn affidavit from the intended payee",
+            "Issue a \"Stop Payment\" order to the Central Bank",
+            "Seek the approval of the Director of Finance and Accounts"
+        ],
+        "correctAnswer": "A",
+        "explanation": ". Under FR 807 (a), unpresented cheques which become stale after 6 months should be written back in the Cash Book after written confirmation of non-payment from the bank."
+    },
+    {
+        "id": 53,
+        "gradeLevel": "GL 12-14",
+        "question": "A public officer is issued an audit query for failing to account for government revenue. According to Regulation 3112 (ii), within how many days must the officer offer a satisfactory reply before being handed over to the EFCC or ICPC?",
+        "options": [
+            "14 days",
+            "21 days",
+            "5 days",
+            "7 days"
+        ],
+        "correctAnswer": "D",
+        "explanation": ". FR 3112 (ii) provides a very strict timeline of 7 days for an officer to give a satisfactory reply to a query regarding failure to account for government revenue."
+    },
+    {
+        "id": 54,
+        "gradeLevel": "GL 12-14",
+        "question": "Which Treasury Form (TF) is the prescribed document for use as \"Variation Control Sheets\" in the preparation of payroll?",
+        "options": [
+            "TF 202",
+            "TF 209",
+            "TF 204",
+            "TF 220"
+        ],
+        "correctAnswer": "C",
+        "explanation": ". Appendix 8 identifies Treasury Form 204 as the official document for Variation Control Sheets."
+    },
+    {
+        "id": 55,
+        "gradeLevel": "GL 12-14",
+        "question": "Financial Regulation 1119 provides a strict instruction regarding the contents of an official safe. What is the required treatment for any private money found within an official safe?",
+        "options": [
+            "It shall be held in a Below-the-line deposit account for 30 days",
+            "It shall be credited to revenue",
+            "It shall be returned to the owner after a formal warning",
+            "It shall be used to offset any outstanding departmental arrears"
+        ],
+        "correctAnswer": "B",
+        "explanation": ". FR 1119 prohibits keeping private money in an official safe and mandates that any private money so found shall be credited to revenue."
+    },
+    {
+        "id": 56,
+        "gradeLevel": "GL 12-14",
+        "question": "Under the Public Procurement Act 2007, any payment to a contractor that is delayed for more than sixty (60) days from the date of certificate authentication shall attract interest. At what rate is this interest calculated?",
+        "options": [
+            "At the rate specified in the contract agreement",
+            "At the prevailing Central Bank of Nigeria (CBN) rediscount rate",
+            "At a flat rate of 5% per annum",
+            "At the London Interbank Offered Rate (LIBOR) plus 2%"
+        ],
+        "correctAnswer": "A",
+        "explanation": ". Section 37 (3) of the PPA and FR 2935 state that delayed payments shall attract interest at the rate specified in the contract agreement."
+    },
+    {
+        "id": 57,
+        "gradeLevel": "GL 12-14",
+        "question": "According to Regulation 1513 (i), within how many days must unclaimed salaries, allowances, or pensions be paid back to the Sub-Accounting Officer?",
+        "options": [
+            "48 hours",
+            "3 days",
+            "14 days",
+            "7 days"
+        ],
+        "correctAnswer": "D",
+        "explanation": ". FR 1513 (i) requires that unclaimed salaries and pensions be paid to the Sub-Accounting Officer within seven days from the date of cash withdrawal or cheque issuance."
+    },
+    {
+        "id": 58,
+        "gradeLevel": "GL 12-14",
+        "question": "In the management of Unallocated Stores, a claim for short-landing or damaged goods shall not be raised if the value of the damage or deficiency is below what threshold?",
+        "options": [
+            "N10,000",
+            "N25,000",
+            "N50,000",
+            "N100,000"
+        ],
+        "correctAnswer": "C",
+        "explanation": ". The Index and FR 2238 (referenced via FR 907) specify that claims are not to be raised if the damage or deficiency is N50,000 or less."
+    },
+    {
+        "id": 59,
+        "gradeLevel": "GL 12-14",
+        "question": "Before making any payment, a Sub-Accounting Officer has a mandatory duty under Regulation 611 (a) to ensure the voucher is signed by a specific person. Who is this person?",
+        "options": [
+            "The Internal Auditor",
+            "An officer authorised to control the vote",
+            "The Director of Finance and Accounts",
+            "The Head of the Procurement Unit"
+        ],
+        "correctAnswer": "B",
+        "explanation": ". FR 611 (a) charges the Sub-Accounting Officer with ensuring that every voucher is signed by an officer authorised to control the vote."
+    },
+    {
+        "id": 60,
+        "gradeLevel": "GL 12-14",
+        "question": "If a public officer is found negligent in the loss of a key to a government safe, who is responsible for meeting the cost of altering the lock and providing new keys?",
+        "options": [
+            "The officer responsible for the loss",
+            "The Ministry's Overhead Vote",
+            "The Office of the Accountant-General",
+            "The contractor who installed the safe"
+        ],
+        "correctAnswer": "A",
+        "explanation": ". FR 1112 states that the officer responsible for the loss of a key is liable to meet the cost of altering the lock and providing new keys if found negligent."
+    },
+    {
+        "id": 61,
+        "gradeLevel": "GL 12-14",
+        "question": "According to the Public Procurement Act 2007 and Financial Regulations, for how many years must all procurement records be maintained following the date of the award of a contract?",
+        "options": [
+            "Five years",
+            "Seven years",
+            "Perpetual",
+            "Ten years"
+        ],
+        "correctAnswer": "D",
+        "explanation": ". FR 2911 and the PPA require that procurement records be maintained for ten (10) years from the date of the award."
+    },
+    {
+        "id": 62,
+        "gradeLevel": "GL 12-14",
+        "question": "If a public officer sustains a loss of government revenue due to negligence, what is the prescribed regulatory sanction?",
+        "options": [
+            "Removal from the duty schedule and transfer to the field",
+            "A formal warning letter to be placed in the officer's personal file",
+            "The officer shall be liable to be surcharged for the amount involved",
+            "Summary dismissal and referral to the EFCC"
+        ],
+        "correctAnswer": "C",
+        "explanation": ". FR 232 stipulates that a public officer who sustains a loss of revenue due to negligence shall be liable to be surcharged for the amount involved."
+    },
+    {
+        "id": 63,
+        "gradeLevel": "GL 12-14",
+        "question": "When preparing an Adjustment Voucher (TF 23), in how many copies must the document be prepared according to Regulation 903 (ii)?",
+        "options": [
+            "Duplicate",
+            "Quadruplicate",
+            "Triplicate",
+            "Quintuplicate"
+        ],
+        "correctAnswer": "B",
+        "explanation": ". The Index (referencing FR 903) and standard practice require Adjustment Vouchers to be submitted in quadruplicate."
+    },
+    {
+        "id": 64,
+        "gradeLevel": "GL 12-14",
+        "question": "Internal Audit staff serving in Federal Pay Offices located outside Abuja who are empowered to use official audit stamps must not be below what specific salary grade level?",
+        "options": [
+            "GL 08",
+            "GL 07",
+            "GL 09",
+            "GL 10"
+        ],
+        "correctAnswer": "A",
+        "explanation": ". FR 1711 (i) specifies that the rank of staff empowered to use audit stamps shall not be below Grade Level 08 outside Abuja (it is GL 09 in Abuja)."
+    },
+    {
+        "id": 65,
+        "gradeLevel": "GL 12-14",
+        "question": "According to Financial Regulation 1411 (i) (b), what is the per diem internal Duty Tour Allowance (DTA) for an officer on Grade Levels 15–17?",
+        "options": [
+            "N10,000",
+            "N12,000",
+            "N20,000",
+            "N16,000"
+        ],
+        "correctAnswer": "D",
+        "explanation": ". FR 1411 (i) (b) sets the internal DTA for officers on GL 15–17 at N16,000."
+    },
+    {
+        "id": 66,
+        "gradeLevel": "GL 12-14",
+        "question": "According to Financial Regulation 2120, what is the specific procedure for maintaining Tally Cards in a government store?",
+        "options": [
+            "Entries must be made in ink or ballpoint pen and initialled by the Storekeeper, with balances shown in the proper column.",
+            "Cards must be ruled off after every transaction to ensure no additional entries can be made.",
+            "Tally cards must only be maintained for Unallocated Stores exceeding a value of N500,000.",
+            "Entries must be made in pencil by the Storekeeper to allow for corrections before the monthly audit."
+        ],
+        "correctAnswer": "A",
+        "explanation": "Regulation 2120 stipulates that entries on tally cards must be made in ink or ballpoint pen, must be initialled by the Storekeeper, and the balance of stock on hand must be shown in the proper column."
+    },
+    {
+        "id": 67,
+        "gradeLevel": "GL 12-14",
+        "question": "Under Section 31 of the Public Procurement Act 2007, which of the following is explicitly defined as a 'major deviation' that results in the automatic rejection of a bid?",
+        "options": [
+            "The use of alternative codes or standards in the technical specifications.",
+            "Omission of minor items that have a negligible impact on the total cost.",
+            "Non-compliance with a technical local regulation that has little impact on the bid.",
+            "A bid that is not signed by an official authorised to bind the bidder to a contract."
+        ],
+        "correctAnswer": "D",
+        "explanation": "According to Section 31 (7) (c) of the PPA 2007, an unsigned bid is considered a major deviation, which requires that the bid not be considered further. The other options are listed as minor deviations under Section 31 (10)."
+    },
+    {
+        "id": 68,
+        "gradeLevel": "GL 12-14",
+        "question": "Financial Regulation 2515 delegates authority for the write-off of public funds. What is the maximum monetary threshold for a single loss of cash for which the Accountant-General of the Federation has delegated power to approve a write-off?",
+        "options": [
+            "N100,000",
+            "N200,000",
+            "N500,000",
+            "N1,000,000"
+        ],
+        "correctAnswer": "B",
+        "explanation": "The Index of the Financial Regulations (referencing Regulation 2515) confirms that the Accountant-General of the Federation is empowered to write-off losses of cash up to a limit of N200,000."
+    },
+    {
+        "id": 69,
+        "gradeLevel": "GL 12-14",
+        "question": "A Ministry is procuring special purpose goods for the Armed Forces. According to the Public Procurement Act 2007, who has the authority to determine what qualifies as 'Special Purpose Goods'?",
+        "options": [
+            "The Bureau of Public Procurement.",
+            "The Minister of Defence.",
+            "The President of the Federal Republic of Nigeria.",
+            "The National Council on Public Procurement."
+        ],
+        "correctAnswer": "C",
+        "explanation": "The PPA defines \"Special Purpose Goods\" as armaments, ammunition, or mechanical/electrical equipment as may be determined by the President needed by the Armed Forces or Police Force"
+    },
+    {
+        "id": 70,
+        "gradeLevel": "GL 12-14",
+        "question": "A Treasury Circular listed on the OAGF website (dated November 27, 2025) provides rollout and implementation guidelines for which new revenue platform?",
+        "options": [
+            "The Federal Treasury e-Receipt (FTe-R) Platform",
+            "The GIFMIS Revenue Assurance (GRA) Module",
+            "The Central Billing and Collection (CBC) Portal",
+            "The Revenue Optimization (RevOP) Platform"
+        ],
+        "correctAnswer": "D",
+        "explanation": "The OAGF Circulars list shows that the circular issued on November 27, 2025, specifically concerns the adoption of the Revenue Optimization (RevOP) Platform."
+    }
+],
+  "GL 15-16": [
+    {
+      "id": 1,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director discovers that a Revenue Collector has retained government revenue for several weeks instead of banking it. The officer argues that the money is still intact and therefore no loss has occurred. As Accounting Officer, what should be your position?",
+      "options": [
+        "No offence has occurred because the funds remain available",
+        "The funds should be treated as abandoned revenue",
+        "The delay constitutes a breach of revenue collection and banking requirements",
+        "The money should be transferred to a suspense account"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Under Financial Regulations, public revenue should be promptly accounted for and banked. Retention of collected revenue by an officer constitutes a breach even where no actual loss has yet occurred."
+    },
+    {
+      "id": 2,
+      "gradeLevel": "GL 15-16",
+      "question": "A Ministry discovers revenue collected in a previous financial year that was never brought to account. What is the most appropriate treatment?",
+      "options": [
+        "Ignore the amount because the year has closed",
+        "Treat it as lapsed expenditure",
+        "Transfer it directly to personal emoluments",
+        "Account for the revenue and bring it into government records"
+      ],
+      "correctAnswer": "D",
+      "explanation": "All government revenue collected must be properly accounted for irrespective of when the omission is discovered."
+    },
+    {
+      "id": 3,
+      "gradeLevel": "GL 15-16",
+      "question": "A substantial amount of revenue remains unclaimed after all reasonable efforts to identify the rightful owner have failed. How should management classify such funds?",
+      "options": [
+        "Abandoned Revenue",
+        "Advance Payment",
+        "Deposit Liability",
+        "Personal Emolument"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Revenue that cannot be claimed or attributed after prescribed procedures may be treated as abandoned revenue."
+    },
+    {
+      "id": 4,
+      "gradeLevel": "GL 15-16",
+      "question": "A payment voucher is presented for payment without evidence of certification, authorization, or supporting documents. What should the paying officer do?",
+      "options": [
+        "Pay immediately if funds are available",
+        "Process the payment and obtain documents later",
+        "Return the voucher for proper completion and authorization",
+        "Transfer the amount to a suspense account"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Payment procedures require proper authorization, certification, and supporting documentation before payment."
+    },
+    {
+      "id": 5,
+      "gradeLevel": "GL 15-16",
+      "question": "During review of monthly accounts, a Director notices several transactions repeatedly parked in a Suspense Account for many months. What should concern management most?",
+      "options": [
+        "Suspense balances are intended to remain indefinitely",
+        "The underlying transactions have not been properly resolved",
+        "The balances should automatically become revenue",
+        "The balances should be ignored until year-end"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Suspense Accounts are temporary holding accounts and should be cleared promptly once the correct classification is determined."
+    },
+    {
+      "id": 6,
+      "gradeLevel": "GL 15-16",
+      "question": "An expenditure item has been charged below-the-line instead of being reflected as normal expenditure. What should management verify first?",
+      "options": [
+        "Whether the classification complies with Financial Regulations",
+        "Whether the amount exceeds the approved budget",
+        "Whether the supplier has been paid",
+        "Whether Internal Audit reviewed the transaction"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Below-the-line items require proper classification and should not be used to conceal expenditure."
+    },
+    {
+      "id": 7,
+      "gradeLevel": "GL 15-16",
+      "question": "An audit query issued against a financial irregularity remains unanswered beyond the prescribed period. What should the Accounting Officer regard as the most serious implication?",
+      "options": [
+        "Increased office workload",
+        "Delayed procurement processing",
+        "Failure to comply with Financial Regulations governing audit responses",
+        "Reduced operational efficiency"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Audit queries must be answered within prescribed timelines. Failure to respond is itself a regulatory breach."
+    },
+    {
+      "id": 8,
+      "gradeLevel": "GL 15-16",
+      "question": "A schedule required under Financial Regulations is altered without approval after submission to Treasury. What is the most appropriate interpretation?",
+      "options": [
+        "Normal administrative adjustment",
+        "Acceptable if no money is involved",
+        "A change of schedule requiring proper authority and documentation",
+        "An Internal Audit matter only"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Approved schedules should not be altered without proper authority and documentation."
+    },
+    {
+      "id": 9,
+      "gradeLevel": "GL 15-16",
+      "question": "An officer responsible for public funds fails to report a financial irregularity within the prescribed period. Which principle is most directly violated?",
+      "options": [
+        "Budget implementation",
+        "Timely accountability and reporting requirements",
+        "Procurement planning",
+        "Revenue forecasting"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Financial Regulations prescribe reporting timelines for irregularities to ensure prompt investigation and corrective action."
+    },
+    {
+      "id": 10,
+      "gradeLevel": "GL 15-16",
+      "question": "A senior officer knowingly authorizes payment contrary to Financial Regulations, resulting in loss to government. Under the codification of offences and sanctions, what is the most important consideration?",
+      "options": [
+        "The officer's length of service",
+        "Whether the loss has attracted media attention",
+        "Whether accountability and sanctions should be determined",
+        "Whether the amount involved is below budget provision"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Under the codification of offences and sanctions, responsibility must be established where breaches result in loss or irregular expenditure."
+    },
+    {
+      "id": 11,
+      "gradeLevel": "GL 15-16",
+      "question": "An Internal Auditor issued a query on an irregular payment. The officer concerned has failed to respond within the period prescribed by Financial Regulations. What is the prescribed response period?",
+      "options": [
+        "5 days",
+        "7 days",
+        "14 days",
+        "21 days"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Audit queries should normally be answered within 7 days. Failure to do so constitutes a breach of Financial Regulations."
+    },
+    {
+      "id": 12,
+      "gradeLevel": "GL 15-16",
+      "question": "A Board of Enquiry investigating a loss of government funds submits its report long after the prescribed deadline. Which period is commonly prescribed for submission of such reports?",
+      "options": [
+        "48 hours",
+        "5 days",
+        "14 days",
+        "21 days"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Certain reports arising from investigations and Boards of Enquiry are required to be submitted within prescribed timelines, commonly 21 days, unless an extension is approved."
+    },
+    {
+      "id": 13,
+      "gradeLevel": "GL 15-16",
+      "question": "A Revenue Collector fails to submit the required Return of Revenue by the due date. Why is this considered serious?",
+      "options": [
+        "It delays preparation of nominal rolls",
+        "It may conceal revenue collection and accountability issues",
+        "It affects pension administration",
+        "It delays procurement planning"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Returns of Revenue are key accountability documents used to verify revenue collected, banked, and brought to account."
+    },
+    {
+      "id": 14,
+      "gradeLevel": "GL 15-16",
+      "question": "A Ministry discovers that a Suspense Account contains balances that have remained unresolved for over a year. What should management do first?",
+      "options": [
+        "Transfer the balances to personal emoluments",
+        "Convert them automatically to revenue",
+        "Identify and clear the underlying transactions",
+        "Ignore the balances until audit inspection"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Suspense Accounts are temporary accounts and should be cleared once the correct classification is determined."
+    },
+    {
+      "id": 15,
+      "gradeLevel": "GL 15-16",
+      "question": "A cash shortage is discovered on Monday morning. According to Financial Regulations, what should be management's immediate priority?",
+      "options": [
+        "Wait for monthly reconciliation",
+        "Report the loss promptly through the prescribed channel",
+        "Replace the missing amount immediately",
+        "Close the cash office"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Losses of public funds must be reported immediately in accordance with Financial Regulations."
+    },
+    {
+      "id": 16,
+      "gradeLevel": "GL 15-16",
+      "question": "An officer proposes charging a normal expenditure item below-the-line in order to avoid exceeding a budget provision. What is the most appropriate response?",
+      "options": [
+        "Approve if the expenditure benefits government",
+        "Approve if Treasury is informed later",
+        "Reject because classification must follow Financial Regulations",
+        "Transfer the expenditure to deposits"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Below-the-line accounting should not be used to circumvent approved expenditure controls."
+    },
+    {
+      "id": 17,
+      "gradeLevel": "GL 15-16",
+      "question": "A newly posted Director discovers that changes were made to an approved schedule after submission without supporting authority. What should be established first?",
+      "options": [
+        "The officer responsible and the authority for the alteration",
+        "Whether the schedule was typed correctly",
+        "Whether Internal Audit reviewed it",
+        "Whether the change affected staff morale"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Unauthorized changes to schedules require investigation and accountability determination."
+    },
+    {
+      "id": 18,
+      "gradeLevel": "GL 15-16",
+      "question": "An officer responsible for public revenue fails to bank collections for several days. Which offence is most directly implicated?",
+      "options": [
+        "Delay in budget implementation",
+        "Improper custody and accounting for public revenue",
+        "Failure to maintain stores records",
+        "Poor personnel management"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Public revenue should be promptly accounted for and banked as required by Financial Regulations."
+    },
+    {
+      "id": 19,
+      "gradeLevel": "GL 15-16",
+      "question": "A department repeatedly ignores prescribed reporting timelines of 5 days, 7 days, 14 days, and 21 days under various regulations. What is the greatest strategic concern for management?",
+      "options": [
+        "Increased paperwork",
+        "Weak compliance culture",
+        "Reduced staffing levels",
+        "Excessive audit activity"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Persistent disregard for prescribed timelines reflects institutional non-compliance and weak administrative discipline."
+    },
+    {
+      "id": 20,
+      "gradeLevel": "GL 15-16",
+      "question": "A Permanent Secretary reviews several cases involving unretired advances, unanswered audit queries, delayed loss reports, unresolved suspense balances, and unbanked revenue. What common issue links all these cases?",
+      "options": [
+        "Budget shortfalls",
+        "Procurement delays",
+        "Weak compliance with Financial Regulations",
+        "Insufficient office accommodation"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Each situation represents failure to comply with specific provisions of the Financial Regulations and accountability framework."
+    },
+    {
+      "id": 21,
+      "gradeLevel": "GL 15-16",
+      "question": "According to Financial Regulation 103, what is the mandatory requirement for any payment to be made from the Consolidated Revenue Fund or Development Fund?",
+      "options": [
+        "A verbal approval from the President of the Federal Republic",
+        "A certificate of clearance from the Auditor-General of the Federation",
+        "A resolution passed by a two-thirds majority in the Senate",
+        "A warrant duly issued and signed by the Minister of Finance"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Financial Regulation 103 provides that no payment shall be made from the Consolidated Revenue Fund or Development Fund except on the authority of a warrant duly issued and signed by the Minister of Finance."
+    },
+    {
+      "id": 22,
+      "gradeLevel": "GL 15-16",
+      "question": "Which specific type of audit is intended to ascertain the level of economy, efficiency, and effectiveness derived from government projects under Regulation 109?",
+      "options": [
+        "Statutory Revenue Audit.",
+        "Financial Control Audit.",
+        "Appropriation Audit.",
+        "Value-for-Money (Performance) Audit."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Regulation 109(i)(d) defines this audit as the measure of efficiency and effectiveness in government programmes."
+    },
+    {
+      "id": 23,
+      "gradeLevel": "GL 15-16",
+      "question": "According to the Financial Regulations 2009, what is the mandatory retention period for 'Original Payment Vouchers' before they can be considered for disposal?",
+      "options": [
+        "7 years",
+        "6 years",
+        "10 years",
+        "2 years"
+      ],
+      "correctAnswer": "A",
+      "explanation": "This aligns with the specific classification for primary financial records like cash books and original vouchers as stated in  Chapter 11, Regulation 1132 (i) (b)"
+    },
+    {
+      "id": 24,
+      "gradeLevel": "GL 15-16",
+      "question": "A public officer is found guilty of a contravention under the Public Procurement Act 2007. What is the minimum term of imprisonment prescribed for such an individual without the option of a fine?",
+      "options": [
+        "10 calendar years",
+        "3 calendar years",
+        "5 calendar years",
+        "7 calendar years"
+      ],
+      "correctAnswer": "C",
+      "explanation": "The Act sets a strict minimum threshold of five years to serve as a significant deterrent against corruption in public expenditure. Section 58, Subsection (5) of the Public Procurement Act 2007"
+    },
+    {
+      "id": 25,
+      "gradeLevel": "GL 15-16",
+      "question": "Under Financial Regulation 1011, by what specific date must all 'Standing Imprests' be retired within the financial year of their issue?",
+      "options": [
+        "31st December",
+        "31st May",
+        "30th June",
+        "1st January"
+      ],
+      "correctAnswer": "A",
+      "explanation": "This ensures that all cash and vouchers are accounted for by the close of the government's standard financial year."
+    },
+    {
+      "id": 26,
+      "gradeLevel": "GL 15-16",
+      "question": "A legal person (corporate body) is convicted of a procurement offence. What is the mandatory fine specified by the Public Procurement Act 2007 in addition to debarment?",
+      "options": [
+        "50% of the value of the procurement in issue",
+        "25% of the value of the procurement in issue",
+        "10% of the value of the procurement in issue",
+        "A fixed sum of N50 million"
+      ],
+      "correctAnswer": "B",
+      "explanation": "The penalty is calculated as a specific percentage of the contract value to ensure the fine is proportional to the scale of the offence."
+    },
+    {
+      "id": 27,
+      "gradeLevel": "GL 15-16",
+      "question": "Who is responsible for convening the Annual Board of Survey to examine cash, bank balances, and stamps in the ministries at the end of the financial year?",
+      "options": [
+        "The Accountant-General of the Federation",
+        "The Accounting Officer of each Ministry",
+        "The Auditor-General for the Federation",
+        "Director, Treasury Inspectorate Department"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Financial Regulation 1801 explicitly assigns the responsibility for convening these boards to this specific director within the OAGF."
+    },
+    {
+      "id": 28,
+      "gradeLevel": "GL 15-16",
+      "question": "Under the Financial Regulations 2009, how are shortages or losses of cash that cannot be immediately recovered typically handled in the accounts?",
+      "options": [
+        "Deducted from the Ministry's monthly overhead allocation",
+        "Charged to an advance account in the name of the officer",
+        "Immediately written off to the Consolidated Revenue Fund",
+        "Held in a suspense account indefinitely"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Charging it to an advance account ensures the loss is tracked as a debt owed to the government pending final resolution or write-off."
+    },
+    {
+      "id": 29,
+      "gradeLevel": "GL 15-16",
+      "question": "What is the primary condition required for a Ministry to resort to the 'Restrictive Tendering' method of public procurement?",
+      "options": [
+        "The Accounting Officer determines it is faster than open bidding",
+        "It is a standard practice for all capital projects",
+        "The contract value is below N1 million",
+        "The goods are only available from a limited number of suppliers"
+      ],
+      "correctAnswer": "D",
+      "explanation": "According to Financial Regulation 2941 (a) and Section 40 (1) (a) of the Public Procurement Act 2007, a Ministry or procuring entity may resort to the restricted tendering method if the goods, works, or services are only available from a limited number of suppliers or contractors. The regulations further clarify that this method should be used as an exception rather than a standing practice"
+    },
+    {
+      "id": 30,
+      "gradeLevel": "GL 15-16",
+      "question": "A cash loss of N45,000 occurs in a unit due to negligence, involving a Grade Level 12 officer. The Accounting Officer intends to personally authorise a surcharge to resolve the matter without reporting higher.",
+      "options": [
+        "He can proceed as the amount is below the N50,000 threshold.",
+        "He must report to the Accountant-General because the officer is above GL 10.",
+        "A Board of Enquiry is mandatory for any cash loss involving senior staff.",
+        "The Minister of Finance must approve all surcharges regardless of the amount."
+      ],
+      "correctAnswer": "B",
+      "explanation": "According to Regulation 2502 (i), an Accounting Officer can only personally surcharge an officer for losses up to N50,000 if that officer is not above Grade Level 10."
+    },
+    {
+      "id": 31,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director discovers an urgent need for a new capital project not in the current estimates but finds savings in another sub-head. He proposes a Virement Warrant to fund this new project immediately.",
+      "options": [
+        "It is allowed if the savings are in the same Economic Programme Section.",
+        "It requires only the approval of the Accountant-General of the Federation.",
+        "It is prohibited as virement cannot be used to provide funds for a new project.",
+        "It is allowed if the total project cost is below N10 million."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Regulation 324 (c) explicitly states that funds cannot be provided through a Virement Warrant for a new project."
+    },
+    {
+      "id": 32,
+      "gradeLevel": "GL 15-16",
+      "question": "A Sub-Accounting Officer has issued two written applications to a Departmental Officer for the return of an outstanding voucher. If the voucher remains outstanding seven days after the second application, who is held responsible?",
+      "options": [
+        "The Accounting Officer of the Ministry.",
+        "The Departmental Officer who withdrew the voucher.",
+        "The Internal Auditor who cleared the payment.",
+        "The Accountant-General of the Federation."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Under Regulation 142 (c), the Departmental Officer who withdrew the voucher is held pecuniarily responsible for the amount if it is not returned after the second notice."
+    },
+    {
+      "id": 33,
+      "gradeLevel": "GL 15-16",
+      "question": "Toward the end of the financial year, an officer intends to draw unallocated stores to utilise remaining funds in the estimates that would otherwise lapse. This is done to ensure the budget is \"fully exhausted.\"",
+      "options": [
+        "This is a standard practice to avoid losing future budget allocations.",
+        "It is permitted if the stores will be used within the first quarter of the next year.",
+        "It is allowed only if the Accounting Officer gives written permission.",
+        "It is prohibited; stores may not be drawn before they are required to utilise provisions that would lapse."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Regulation 414 forbids drawing unallocated stores before they are needed just to use up provisions that would otherwise lapse at year-end."
+    },
+    {
+      "id": 34,
+      "gradeLevel": "GL 15-16",
+      "question": "A loss of funds is discovered resulting from the forgery of a Local Purchase Order (LPO). The Accounting Officer must determine which entity initially bears the liability for this loss in the accounts.",
+      "options": [
+        "The Office of the Accountant-General of the Federation.",
+        "The Central Bank of Nigeria.",
+        "The Ministry or extra-ministerial office where the loss occurred.",
+        "The supplier who accepted the forged document."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Regulation 2519 (i) states that losses from the forgery of an LPO shall be regarded as a loss against the ministry or extra-ministerial office where the loss occurred."
+    },
+    {
+      "id": 35,
+      "gradeLevel": "GL 15-16",
+      "question": "A Board of Survey discovers a surplus of cash in a treasury during its annual verification exercise. The treasury staff suggest using it to balance a previous minor deficiency.",
+      "options": [
+        "This is allowed if the deficiency occurred within the same month.",
+        "It must be brought to account as a credit to Revenue Head: Miscellaneous, Sub-Head: Sundries.",
+        "It should be kept in a \"Below-the-line\" deposit account for three years.",
+        "It must be returned to the officers who made the over-payments."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Regulation 1807 (ii) requires that any surplus discovered by a Board of Survey must be credited to Revenue Head: Miscellaneous, Sub-Head: Sundries."
+    },
+    {
+      "id": 36,
+      "gradeLevel": "GL 15-16",
+      "question": "A Revenue Collector is offered a post-dated cheque by a contractor for a statutory fee. The collector is unsure if this is an acceptable form of payment.",
+      "options": [
+        "It shall not be accepted without the prior authority of the Accountant-General.",
+        "It can be accepted if the contractor provides a valid tax clearance certificate.",
+        "It can be accepted if it is dated within the current month.",
+        "It can be accepted only if the amount is less than N100,000."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Regulation 726 stipulates that post-dated cheques shall not be accepted without prior authority from the Accountant-General."
+    },
+    {
+      "id": 37,
+      "gradeLevel": "GL 15-16",
+      "question": "Following a major natural disaster, a procuring entity carries out an emergency procurement via direct contracting. The situation has now been stabilised.",
+      "options": [
+        "The entity must file a detailed report with the Bureau of Public Procurement for verification.",
+        "The entity must seek retrospective approval from the National Assembly.",
+        "No further action is required as emergency situations are exempt from oversight.",
+        "The entity must auction all goods procured during the emergency within 30 days."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Regulation 2948 (iii) and the PPA Section 43 (4) require filing a detailed report with the BPP after an emergency ceases to obtain a Certificate of ‘No Objection’."
+    },
+    {
+      "id": 38,
+      "gradeLevel": "GL 15-16",
+      "question": "Checked and passed vouchers are received in the Internal Audit Unit for mandatory pre-payment audit. The Head of the Unit must ensure they are processed within a specific timeframe.",
+      "options": [
+        "They must be processed within 24 hours of receipt.",
+        "Under no circumstance shall a voucher be held in the Unit for more than 48 hours.",
+        "They can be held for 7 working days to allow for deep investigation.",
+        "They must be processed only when the bank confirms cash availability."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Regulation 1705 mandates that vouchers in the Internal Audit Unit must be dealt with promptly and never held for more than 48 hours."
+    },
+    {
+      "id": 39,
+      "gradeLevel": "GL 15-16",
+      "question": "The authority for the write-off of federal government funds is a prerogative of the Minister of Finance. What monetary threshold has been delegated to the Accountant-General for such write-offs?",
+      "options": [
+        "N200,000",
+        "N100,000",
+        "N50,000",
+        "N500,000"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Regulation 2515 delegates write-off authority to the Accountant-General for losses up to N200,000, except for those occurring within their own office."
+    },
+    {
+      "id": 40,
+      "gradeLevel": "GL 15-16",
+      "question": "A formal audit query is issued to an officer regarding a financial irregularity. The officer fails to provide a satisfactory response within the prescribed period. What is the maximum period normally allowed for response before further action may be taken?",
+      "options": [
+        "7 days",
+        "14 days",
+        "21 days",
+        "30 days"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Financial Regulations require officers to respond to formal audit queries within 21 days. Failure to respond within the prescribed period may attract disciplinary and accountability measures."
+    },
+    {
+      "id": 41,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director or Head of Department is assigned a standing imprest to manage office exigencies. What is the maximum reimbursable limit for this specific rank?",
+      "options": [
+        "N60,000",
+        "N100,000",
+        "N200,000",
+        "N300,000"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Regulation 1014 (i) sets the reimbursable standing imprest limit for Directors and Heads of Departments at N100,000."
+    },
+    {
+      "id": 42,
+      "gradeLevel": "GL 15-16",
+      "question": "A Sub-Accounting Officer receives a payment voucher that was signed by the officer controlling expenditure some time ago. What is the maximum age of a signed voucher for it to remain valid for payment?",
+      "options": [
+        "One month",
+        "One financial year",
+        "Six months",
+        "Three months"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Regulation 612 (c) states that a voucher is invalid for payment if more than three months have passed since it was signed by the officer controlling expenditure."
+    },
+    {
+      "id": 43,
+      "gradeLevel": "GL 15-16",
+      "question": "The Federal Public Service pension scheme has specific criteria for exemption from the contributory system. Which category of employees is currently exempted?",
+      "options": [
+        "All officers on GL 15 and above.",
+        "Officers with five or less years left in service.",
+        "Employees entitled to retirement benefits before 1st July 2004.",
+        "All political appointees and heads of agencies."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Regulation 1903 (a) exempts employees who were entitled to retirement benefits before 1st July 2004 or had three or less years to retire."
+    },
+    {
+      "id": 44,
+      "gradeLevel": "GL 15-16",
+      "question": "To ensure proper custody and accounting of government property, specific intervals are set for stores inspection. How often must the Accounting Officer ensure stores are inspected?",
+      "options": [
+        "Monthly.",
+        "At least twice annually.",
+        "Only during a handover of staff.",
+        "Every two years."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Regulation 2701 requires that the Accounting Officer ensures stores are inspected by a Board of Survey or Stock Verifier at least twice a year."
+    },
+    {
+      "id": 45,
+      "gradeLevel": "GL 15-16",
+      "question": "A Revenue Collector discovers an error while writing out a fixed-fee government license. To avoid wasting the serialised leaflet, he strikes out the error, writes the correct details above it, and initials the change.",
+      "options": [
+        "This is permitted if the change is initialled by the Sub-Accounting Officer.",
+        "It is allowed provided a \"Certificate of Urgency\" is attached to the book.",
+        "It is prohibited; the license must be cancelled and a new one completed.",
+        "Only the Accountant-General can authorise such a manuscript correction."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Regulation 216 stipulates that whenever an incorrect entry is made on a receipt or license, it must be cancelled and a new one completed."
+    },
+    {
+      "id": 46,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director discovers a fraudulent payment made in a previous financial year that was originally charged to the Development Fund. He must now ensure the correct accounting entry is made to record this loss in the current books.",
+      "options": [
+        "Debit the relevant Project Sub-Head and credit the Cash Book.",
+        "Debit the Advances Account and credit the Revenue Head.",
+        "Debit the Loss of Funds Head and credit the Project Sub-Head.",
+        "Debit the Consolidated Revenue Fund and credit the Below-the-line account."
+      ],
+      "correctAnswer": "B",
+      "explanation": "For fraudulent payments made in a previous year charged against the Consolidated Revenue or Development Fund, the required entry is to debit the Advances Account and credit Revenue."
+    },
+    {
+      "id": 47,
+      "gradeLevel": "GL 15-16",
+      "question": "A Treasury unit is preparing to move N8 million in cash for a field salary payment. The officer-in-charge assigns one Sergeant (NCO) and three Police Constables as the official security escort for the transit.",
+      "options": [
+        "It is inadequate; this amount requires one NCO and four Police Constables.",
+        "This is adequate as the total escort exceeds three armed personnel.",
+        "It is inadequate; any amount over N5 million requires a Police Inspector.",
+        "This is adequate provided the transit occurs in an official bullion van."
+      ],
+      "correctAnswer": "A",
+      "explanation": "For \"Group C\" cash-in-transit (N5,000,000 to N10,000,000), Regulation 1526 (i) (ii) requires an escort of one NCO and four Police Constables."
+    },
+    {
+      "id": 48,
+      "gradeLevel": "GL 15-16",
+      "question": "A Ministry receives an Adjustment Voucher (TF 23) from another agency to correct an inter-ministerial transaction error. The receiving officer stamps and returns one copy to the sender but refuses to sign it in full to \"maintain audit neutrality.\"",
+      "options": [
+        "Full signature is not required if the official office stamp is applied.",
+        "The voucher should only be initialled by the Head of the Accounts Division.",
+        "Only the Accountant-General is authorised to sign inter-ministerial TF 23s.",
+        "Two copies of the voucher must be signed in full by the receiving entity."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Regulations 903 (ii) and (iii) require that adjustments be submitted in quadruplicate, two copies must be signed in full, and the receiving office must return one fully signed copy as evidence of acceptance."
+    },
+    {
+      "id": 49,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director on GL 16 travels to London for an approved 4-day technical conference but is forced to stay for 6 days due to an unexpected airline strike. He requests the local Nigerian overseas mission to pay for the additional two days of estacode.",
+      "options": [
+        "The mission cannot pay; the officer must bear the cost and seek a refund later.",
+        "The mission can pay only if the officer provides a fresh flight itinerary.",
+        "The mission can pay provided approval is obtained from the officer’s Accounting Officer.",
+        "Payment is automatic since the delay was caused by a documented \"Act of God.\""
+      ],
+      "correctAnswer": "C",
+      "explanation": "Under Regulation 1413 (ii), an overseas mission may pay additional estacode in special circumstances if approval is obtained from the officer's Accounting Officer."
+    },
+    {
+      "id": 50,
+      "gradeLevel": "GL 15-16",
+      "question": "A contractor attempts to pay a statutory administrative fee of N25,000 using a personal cheque. The Sub-Accounting Officer accepts the cheque immediately without bank confirmation because the contractor is well-known to the Ministry.",
+      "options": [
+        "All cheques above N20,000 must be properly confirmed with the bank before acceptance.",
+        "This is permitted for reputable contractors with valid Tax Clearances.",
+        "Confirmation is only mandatory for cheques exceeding the N50,000 threshold.",
+        "Personal cheques are never acceptable for government revenue regardless of amount."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Regulation 719 (ii) (h) mandates that all cheques above N20,000 must be properly confirmed with the designated banks before they can be accepted."
+    },
+    {
+      "id": 51,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director is issued a formal audit query for splitting a contract to circumvent the Tenders Board. He fails to reply within 21 days, later explaining he was coordinating a high-level national summit during that period.",
+      "options": [
+        "The explanation is valid if the summit was approved by the Presidency.",
+        "He is allowed a 30-day grace period for queries involving \"higher-order\" management.",
+        "He must be removed from the duty schedule and disciplined per Public Service Rules.",
+        "A Board of Enquiry must first determine if the \"splitting\" resulted in a cash loss."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Regulation 3116 provides that any officer involved in contract splitting must answer a query within 21 days; failure to do so results in removal from the schedule and disciplinary action."
+    },
+    {
+      "id": 52,
+      "gradeLevel": "GL 15-16",
+      "question": "A Deputy Director leading a \"Special Programme\" is granted a Non-Personal Advance for the project’s execution. He decides to delegate the entire responsibility for the disbursement and retirement of these funds to a junior clerk.",
+      "options": [
+        "This is permitted if the Deputy Director remains pecuniarily responsible.",
+        "Retirement responsibility can only be delegated to an officer on GL 12 or above.",
+        "Non-Personal Advances can only be managed by the Director of Finance and Accounts.",
+        "The regulation requires an Accountant of appropriate grade to handle these duties."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Regulation 1402 (iii) states that for Non-Personal Advances for projects, an Accountant of an appropriate grade must be attached to the project and have responsibility for disbursements and retirements."
+    },
+    {
+      "id": 53,
+      "gradeLevel": "GL 15-16",
+      "question": "An Accounting Officer plans a mandatory manpower audit for his Ministry to verify the nominal roll. He determines that since it is an internal departmental matter, the attendance of the Accountant-General is not required.",
+      "options": [
+        "Representatives of the Accountant-General and Auditor-General must be in attendance.",
+        "This is correct; external attendance is only required for the annual audit.",
+        "Only the Head of Civil Service of the Federation must be invited for such audits.",
+        "Departmental manpower audits are strictly confidential and exclude treasury officers."
+      ],
+      "correctAnswer": "A",
+      "explanation": "Regulation 1529 requires that in all cases of manpower audits, representatives of the Accountant-General and the Auditor-General shall be in attendance."
+    },
+    {
+      "id": 54,
+      "gradeLevel": "GL 15-16",
+      "question": "Revenue paid into the Internally Generated Revenue (IGR) accounts of MDAs must be transferred to the Consolidated Revenue Fund (CRF) within what timeframe?",
+      "options": [
+        "Weekly on every Friday.",
+        "Within 48 hours of receipt.",
+        "On or before the 15th of the month following the month of collection.",
+        "At the end of every financial quarter."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Regulation 236 requires that revenue paid into MDA IGR accounts must be transferred to the CRF on or before the 15th day of the following month."
+    },
+    {
+      "id": 55,
+      "gradeLevel": "GL 15-16",
+      "question": "Internal Audit staff in Abuja who are empowered to make use of official audit stamps must not be below what specific salary grade level?",
+      "options": [
+        "GL 07",
+        "GL 09",
+        "GL 08",
+        "GL 10"
+      ],
+      "correctAnswer": "B",
+      "explanation": "According to Regulation 1711 (i), the rank of staff empowered to use audit stamps shall not be below GL 09 in Abuja and GL 08 outside Abuja."
+    },
+    {
+      "id": 56,
+      "gradeLevel": "GL 15-16",
+      "question": "What is the minimum salary grade level required for an officer to be appointed as the President of a panel under the Permanent Board of Survey and Enquiry?",
+      "options": [
+        "GL 12",
+        "GL 13",
+        "GL 14",
+        "GL 15"
+      ],
+      "correctAnswer": "D",
+      "explanation": "Regulation 2534 (c) specifies that the President of a panel within the Permanent Board of Survey and Enquiry shall not be below salary grade level 15."
+    },
+    {
+      "id": 57,
+      "gradeLevel": "GL 15-16",
+      "question": "Vouchers withdrawn from a Sub-Treasury against a cheque or cash order form must be returned within how many days if payment cannot be effected?",
+      "options": [
+        "7 days",
+        "3 days",
+        "14 days",
+        "21 days"
+      ],
+      "correctAnswer": "A",
+      "explanation": "Regulation 624 mandates that vouchers withdrawn against cheque/cash order forms must be returned to the Sub-Treasury or Cash Office within seven days if payment is not made."
+    },
+    {
+      "id": 58,
+      "gradeLevel": "GL 15-16",
+      "question": "Which specific official is empowered by the regulations to appoint members to the Permanent Board of Survey and Enquiry?",
+      "options": [
+        "The Minister of Finance",
+        "The Auditor-General for the Federation",
+        "The Accountant-General of the Federation",
+        "The Head of Civil Service of the Federation"
+      ],
+      "correctAnswer": "C",
+      "explanation": "Under Regulation 2534 (b), the appointment of members to the Permanent Board of Survey and Enquiry is made by the Accountant-General."
+    },
+    {
+      "id": 59,
+      "gradeLevel": "GL 15-16",
+      "question": "Sub-Accounting Officers are required by regulation to submit their consolidated monthly accounts (transcripts) to the Accountant-General by what deadline?",
+      "options": [
+        "The 7th day of the following month.",
+        "The 14th day of the following month.",
+        "The 21st day of the following month.",
+        "The last business day of the following month."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Regulation 808 (i) requires Sub-Accounting Officers to submit their accounts by the fourteenth day of the following month."
+    },
+    {
+      "id": 60,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director on Grade Level 16 applies for a personal advance for a correspondence course. The Director of Finance and Accounts must ensure that the resulting monthly deductions from the officer’s salary do not exceed a specific limit.",
+      "options": [
+        "One-third of the officer’s basic salary.",
+        "Two-thirds of the officer’s gross emolument.",
+        "The amount of the officer’s monthly housing allowance.",
+        "One-half of the officer’s total monthly salary."
+      ],
+      "correctAnswer": "D",
+      "explanation": "According to Regulation 1409 (ii), no advance may be granted which results in a total monthly deduction of not more than one-half of an officer’s salary. This ensures the officer retains sufficient income for their livelihood after fulfilling financial obligations to the government."
+    },
+    {
+      "id": 61,
+      "gradeLevel": "GL 15-16",
+      "question": "A procurement officer is issued a formal query for suspected inflation of a contract sum. Which consideration should management focus on first?",
+      "options": [
+        "Whether the contract was completed on schedule",
+        "Whether due process and value-for-money requirements were breached",
+        "Whether the contractor has completed previous contracts",
+        "Whether the project has political significance"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Contract inflation is primarily a governance and accountability issue. Management should determine whether procurement rules, due process requirements, and value-for-money principles were violated."
+    },
+    {
+      "id": 62,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director of Revenue is preparing the annual return of Arrears of Revenue for their Ministry. To ensure compliance with treasury timelines, the return for the period ending 31st December must be submitted by which date?",
+      "options": [
+        "31st January.",
+        "31st March.",
+        "30th April.",
+        "31st May."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Under Regulation 227, any revenue uncollected by 31st March from the previous year must be reported in a return submitted by 31st May. This return must be prepared in triplicate and sent to both the Accountant-General and the Auditor-General."
+    },
+    {
+      "id": 63,
+      "gradeLevel": "GL 15-16",
+      "question": "Self-Accounting ministries and agencies are required to submit a return to the Accountant-General of the Federation showing details of all imprests issued and retired. What is the mandatory timeframe for this submission after the close of the financial year?",
+      "options": [
+        "7 days.",
+        "14 days.",
+        "21 days.",
+        "30 days."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Regulation 1011 (iii) requires all self-accounting units to submit their imprest returns within twenty-one days of the end of the financial year. This return must include particulars of the vouchers or receipts used for the retirement of each imprest."
+    },
+    {
+      "id": 64,
+      "gradeLevel": "GL 15-16",
+      "question": "A procurement officer is preparing bid documents for a project valued in excess of the monetary and prior review thresholds. The officer must determine the maximum percentage of the bid price allowed for a bid security.",
+      "options": [
+        "Exactly 1% of the bid price.",
+        "Not exceeding 2% of the bid price.",
+        "Not less than 5% of the contract value.",
+        "A fixed sum of N500,000 for all project types."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Regulation 2923 (i) and the Public Procurement Act state that procurements exceeding specified thresholds require a bid security not exceeding 2% of the bid price. The security must be issued by a reputable bank as a guarantee for the contractor's participation"
+    },
+    {
+      "id": 65,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director (GL 16) is suspected of gross misconduct for knowingly processing the salaries of \"ghost workers\" within his department. The Accounting Officer must determine the immediate regulatory steps for discipline.",
+      "options": [
+        "Issue a formal warning and transfer the officer to another department.",
+        "Remove the officer from the duty schedule and report to the EFCC for prosecution.",
+        "Surcharge the officer for the total amount and allow a 42-day refund period.",
+        "Convene a Board of Enquiry to decide the penalty after the next financial audit."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Regulation 3110 stipulates that any public officer who authorises or knowingly processes payments to ghost workers shall be charged with gross misconduct, removed from the schedule, and reported to the EFCC or ICPC."
+    },
+    {
+      "id": 66,
+      "gradeLevel": "GL 15-16",
+      "question": "According to the regulations, what is the maximum percentage of an officer's monthly salary that can be deducted to repay a personal advance?",
+      "options": [
+        "Exactly one-third of basic salary.",
+        "Two-thirds of total gross emoluments.",
+        "Not more than one-half of the monthly salary.",
+        "One-quarter of the officer’s housing allowance."
+      ],
+      "correctAnswer": "C",
+      "explanation": "Regulation 1409 (ii) states that no advance may be granted which results in a total monthly deduction of more than one-half of an officer’s monthly salary."
+    },
+    {
+      "id": 67,
+      "gradeLevel": "GL 15-16",
+      "question": "A Director repeatedly fails to enforce recovery of outstanding staff advances despite several reminders. What is the greatest strategic concern?",
+      "options": [
+        "Delayed retirement of vouchers",
+        "Weak enforcement of financial accountability",
+        "Reduced staff morale",
+        "Increased administrative workload"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Failure to enforce recovery of advances weakens financial accountability, exposes public funds to risk, and reflects ineffective financial leadership and control."
+    },
+    {
+      "id": 68,
+      "gradeLevel": "GL 15-16",
+      "question": "A Ministry requires a specialised laboratory machine available only from one specific manufacturer's accredited agent in Nigeria. The Director of Procurement suggests bypassing open bidding to use \"Direct Procurement.\"",
+      "options": [
+        "This is prohibited as all procurements must be subjected to open competition.",
+        "It is allowed only if the equipment cost is proven to be below N1 million.",
+        "The agent must first provide an unconditional 25% performance bond to the Bureau.",
+        "It is permitted because the goods are only available from a particular supplier with exclusive rights."
+      ],
+      "correctAnswer": "D",
+      "explanation": "Section 42(1)(a) of the Public Procurement Act (and FR 2945) permits direct procurement if goods/works are available from only one supplier who has exclusive rights and no alternatives exist."
+    },
+    {
+      "id": 69,
+      "gradeLevel": "GL 15-16",
+      "question": "Which Treasury Form (TF) is the prescribed document for a \"Report on Loss of Funds or Stores\"?",
+      "options": [
+        "TF 123.",
+        "TF 146.",
+        "TF 147.",
+        "TF 153A."
+      ],
+      "correctAnswer": "B",
+      "explanation": "Treasury Form 146 is the official form used to report the loss or shortage of government funds or stores."
+    },
+    {
+      "id": 70,
+      "gradeLevel": "GL 15-16",
+      "question": "An Accounting Officer intends to conduct a manpower audit without involving representatives of oversight institutions because the exercise is considered internal. What should guide management's decision?",
+      "options": [
+        "Internal audits do not require external participation",
+        "Oversight requirements prescribed by Financial Regulations must be observed",
+        "Participation depends on budget availability",
+        "Attendance is optional if previous audits were satisfactory"
+      ],
+      "correctAnswer": "B",
+      "explanation": "Financial Regulations require compliance with prescribed oversight arrangements during manpower audits. These controls strengthen accountability and independent verification."
+    }
+  ]
+};
+  </script>
+  <script>
+    window.APP_CONFIG = {
+  "mode": "preview",
+  "storageKey": "fr2_mock2_review_v1",
+  "platformHeader": "Emerald Digital Academy Review CBT",
+  "courseTitle": "Financial Regulations FR 2 Mock 2",
+  "createdBy": "Jacinta Njideka Ewuzie",
+  "poweredBy": "Powered by Emerald Digital Academy in partnership with Team Catalyst",
+  "candidateMinutes": 45,
+  "reviewMinutes": 15,
+  "sessionPassword": "FR2R-68142593",
+  "examStartTime": "2026-06-07T20:30:00+01:00",
+  "hardCutoff": "2026-06-07T21:30:00+01:00",
+  "maxAttempts": 9999
+};
+  </script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="badge" id="modeBadge"></span>
+      <h1 id="appTitle"></h1>
+      <p id="courseTitle"></p>
+      <div class="credit">Created by: <span id="createdBy"></span></div>
+      <div class="credit small" id="poweredBy"></div>
+    </section>
+
+    <section id="landing" class="card" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge" id="sessionMode"></span>
+        <span class="badge">Candidate Timer: <strong>&nbsp;<span id="candidateMinutes"></span> minutes</strong></span>
+        <span class="badge">Review Window: <strong>&nbsp;<span id="reviewMinutes"></span> minutes</strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong>Exam dashboard rules:</strong> timer is sticky, questions randomize within the chosen grade level, options randomize while answer mapping stays correct, and answers auto-save on this device/browser.
+      </div>
+      <div class="notice" style="margin-top:14px" id="windowInfo"></div>
+      <div class="notice" style="margin-top:14px" id="attemptInfo"></div>
+      <div class="authGrid" style="margin-top:18px">
+        <div class="field">
+          <label for="candidateName">Candidate full name</label>
+          <input id="candidateName" type="text" placeholder="Enter full name" />
+        </div>
+        <div class="field">
+          <label for="sessionPassword">Session password</label>
+          <input id="sessionPassword" type="password" placeholder="Enter session password" />
+        </div>
+        <div class="field">
+          <label for="gradeLevel">Select grade level</label>
+          <select id="gradeLevel">
+            <option value="">Choose grade level</option>
+            <option value="GL 7-10">GL 7–10</option>
+            <option value="GL 12-14">GL 12–14</option>
+            <option value="GL 15-16">GL 15–16</option>
+          </select>
+        </div>
+        <div class="field" style="align-self:end">
+          <button class="primaryBtn" id="startBtn">Start Test</button>
+        </div>
+      </div>
+      <div id="landingMessage"></div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="dashboard">
+        <div class="metric"><span class="label">Candidate Name</span><div class="value" id="candidateMetric"></div></div>
+        <div class="metric"><span class="label">Selected Grade Level</span><div class="value" id="gradeMetric"></div></div>
+        <div class="metric"><span class="label">Question Progress</span><div class="value" id="progressMetric"></div></div>
+        <div class="metric timerBox"><span class="label">Countdown Timer</span><div class="value" id="timer">25:00</div></div>
+        <button class="finishBtn" id="finishBtn">Finish Exam</button>
+      </div>
+
+      <div class="grid layout">
+        <section class="card questionCard">
+          <p class="questionPrompt" id="questionPrompt"></p>
+          <div class="optionList" id="optionList"></div>
+          <div class="navRow">
+            <button class="navBtn" id="prevBtn">Previous</button>
+            <button class="navBtn" id="nextBtn">Next</button>
+          </div>
+        </section>
+
+        <aside class="card palette">
+          <h3 style="margin-top:0">Question Palette</h3>
+          <div class="paletteGrid" id="paletteGrid"></div>
+          <div class="legend">
+            <div class="legendItem"><span class="dot"></span> Not Visited</div>
+            <div class="legendItem"><span class="dot visited"></span> Visited</div>
+            <div class="legendItem"><span class="dot answered"></span> Answered</div>
+            <div class="legendItem"><span class="dot current"></span> Current</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="card hidden" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge">Candidate: <strong>&nbsp;<span id="resultName"></span></strong></span>
+        <span class="badge">Grade Level: <strong>&nbsp;<span id="resultGrade"></span></strong></span>
+        <span class="badge">Raw Score: <strong>&nbsp;<span id="resultScore"></span></strong></span>
+        <span class="badge">Performance: <strong>&nbsp;<span id="resultClass"></span></strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong id="resultTrigger"></strong>
+        <div class="small" id="reviewMeta" style="margin-top:8px"></div>
+        <div id="reviewCountdownWrap" class="small hidden" style="margin-top:8px">
+          Review time left: <strong><span id="reviewCountdown"></span></strong>
+        </div>
+      </div>
+      <div class="resultGrid" style="margin-top:18px">
+        <div class="resultMetric"><h3>Percentage</h3><p id="resultPercent"></p></div>
+        <div class="resultMetric"><h3>Correct</h3><p id="metricCorrect"></p></div>
+        <div class="resultMetric"><h3>Wrong</h3><p id="metricWrong"></p></div>
+        <div class="resultMetric"><h3>Unanswered</h3><p id="metricUnanswered"></p></div>
+        <div class="resultMetric"><h3>Submitted</h3><p id="metricSubmitted" style="font-size:1rem"></p></div>
+      </div>
+      <button class="primaryBtn hidden" id="restartPreview" style="margin-top:18px">Restart Preview</button>
+      <div id="reviewList" style="margin-top:18px"></div>
+    </section>
+
+    <section id="lockView" class="card lockView hidden" style="margin-top:16px">
+      <h2 id="lockTitle"></h2>
+      <p id="lockMessage" class="small"></p>
+    </section>
+
+    <div id="submitModal" class="modalBackdrop hidden">
+      <div class="modal">
+        <h3>Confirm Submission</h3>
+        <p class="small">Review this summary before final submission.</p>
+        <div class="kv"><span>Total Questions</span><strong id="summaryTotal"></strong></div>
+        <div class="kv"><span>Answered Questions</span><strong id="summaryAnswered"></strong></div>
+        <div class="kv"><span>Unanswered Questions</span><strong id="summaryUnanswered"></strong></div>
+        <div class="kv"><span>Time Remaining</span><strong id="summaryTime"></strong></div>
+        <div class="modalActions">
+          <button class="ghostBtn" id="closeModalBtn">Return to Exam</button>
+          <button class="dangerBtn" id="confirmSubmitBtn">Submit Examination</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footerNote">Emerald Digital Academy in partnership with Team Catalyst.</p>
+  </main>
+  <script>
+const APP = {
+  config: window.APP_CONFIG,
+  mode: window.APP_CONFIG.mode,
+  bank: window.QUESTION_BANK,
+  key: `eda_${window.APP_CONFIG.storageKey}`,
+  state: null,
+  timerId: null,
+  reviewTimerId: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const nowMs = () => Date.now();
+const addMinutes = (ms, minutes) => ms + minutes * 60 * 1000;
+const shuffle = (items) => {
+  const arr = items.map(item => ({...item}));
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+const formatTime = (ms) => {
+  const safe = Math.max(0, ms);
+  const total = Math.floor(safe / 1000);
+  const minutes = String(Math.floor(total / 60)).padStart(2, "0");
+  const seconds = String(total % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+};
+const formatDateTime = (ms) => {
+  if (!ms) return "—";
+  return new Date(ms).toLocaleString();
+};
+const percent = (n, total) => total ? Math.round((n / total) * 100) : 0;
+const classify = (scorePct) => {
+  if (scorePct >= 80) return "Excellent";
+  if (scorePct >= 70) return "Very Good";
+  if (scorePct >= 60) return "Good";
+  if (scorePct >= 50) return "Fair";
+  return "Needs Improvement";
+};
+
+function saveState() {
+  localStorage.setItem(APP.key, JSON.stringify(APP.state));
+}
+
+function loadState() {
+  const raw = localStorage.getItem(APP.key);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+function getQuestionBank(gradeLevel) {
+  return APP.bank[gradeLevel] || [];
+}
+
+function randomizeQuestion(question, index) {
+  const taggedOptions = question.options.map((text, optionIndex) => ({
+    text,
+    originalLetter: ["A", "B", "C", "D"][optionIndex],
+  }));
+  const shuffledOptions = shuffle(taggedOptions);
+  return {
+    id: question.id,
+    displayId: index + 1,
+    gradeLevel: question.gradeLevel,
+    question: question.question,
+    explanation: question.explanation,
+    shuffledOptions,
+    correctOptionIndex: shuffledOptions.findIndex(opt => opt.originalLetter === question.correctAnswer),
+  };
+}
+
+function buildSessionQuestions(gradeLevel) {
+  const source = getQuestionBank(gradeLevel);
+  if (source.length !== 70) throw new Error(`Expected 70 questions for ${gradeLevel}, found ${source.length}.`);
+  return shuffle(source).map((q, index) => randomizeQuestion(q, index));
+}
+
+function computeEndTime(startedAt) {
+  const candidateEnd = addMinutes(startedAt, APP.config.candidateMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(candidateEnd, new Date(APP.config.hardCutoff).getTime());
+  }
+  return candidateEnd;
+}
+
+function computeReviewEnd(submittedAt) {
+  const base = addMinutes(submittedAt, APP.config.reviewMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(base, new Date(APP.config.hardCutoff).getTime());
+  }
+  return base;
+}
+
+function withinPremiumWindow() {
+  if (APP.mode !== "premium") return true;
+  const current = nowMs();
+  const start = new Date(APP.config.examStartTime).getTime();
+  const cutoff = new Date(APP.config.hardCutoff).getTime();
+  return current >= start && current < cutoff;
+}
+
+function premiumExpired() {
+  return APP.mode === "premium" && nowMs() >= new Date(APP.config.hardCutoff).getTime();
+}
+
+function attemptsUsed() {
+  return Number(localStorage.getItem(`${APP.key}_attempts`) || "0");
+}
+
+function incrementAttempts() {
+  const next = attemptsUsed() + 1;
+  localStorage.setItem(`${APP.key}_attempts`, String(next));
+  return next;
+}
+
+function clearPreviewSession() {
+  localStorage.removeItem(APP.key);
+}
+
+function renderLanding(message = "") {
+  $("landing").classList.remove("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("landingMessage").innerHTML = message || "";
+  $("attemptInfo").textContent = APP.mode === "preview"
+    ? `Attempts used: ${attemptsUsed()} / ${APP.config.maxAttempts}`
+    : "One attempt only";
+  $("sessionMode").textContent = APP.mode === "preview" ? "Preview Mode" : "Premium Live Mode";
+  $("windowInfo").textContent = APP.mode === "preview"
+    ? "Preview allows up to 20 attempts. No absolute session lock is enforced."
+    : `Live access window: ${APP.config.examStartTime} to ${APP.config.hardCutoff}`;
+}
+
+function renderLock(title, message) {
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.remove("hidden");
+  $("lockTitle").textContent = title;
+  $("lockMessage").textContent = message;
+}
+
+function initFreshState(attemptNumber = 1) {
+  APP.state = {
+    version: 1,
+    mode: APP.mode,
+    courseTitle: APP.config.courseTitle,
+    createdBy: APP.config.createdBy,
+    attemptNumber,
+    examCompleted: false,
+    gradeLevel: "",
+    candidateName: "",
+    startedAt: null,
+    endAt: null,
+    submittedAt: null,
+    reviewEndAt: null,
+    currentIndex: 0,
+    answers: {},
+    visited: {},
+    questions: [],
+  };
+  saveState();
+}
+
+function startExam() {
+  const name = $("candidateName").value.trim();
+  const gradeLevel = $("gradeLevel").value;
+  const password = $("sessionPassword").value.trim();
+
+  if (!window.QUESTION_BANK || typeof window.QUESTION_BANK !== "object") {
+    return renderLanding(`<div class="banner">Question bank failed to load. Keep <strong>questions-bank.js</strong> in the same folder as this file and reopen the page.</div>`);
+  }
+  if (!name || !gradeLevel || !password) {
+    return renderLanding(`<div class="banner">Please enter full name, grade level, and session password.</div>`);
+  }
+  if (password !== APP.config.sessionPassword) {
+    return renderLanding(`<div class="banner">Invalid session password.</div>`);
+  }
+  if (!Array.isArray(window.QUESTION_BANK[gradeLevel]) || window.QUESTION_BANK[gradeLevel].length === 0) {
+    return renderLanding(`<div class="banner">No questions were found for the selected grade level.</div>`);
+  }
+  if (APP.mode === "preview" && attemptsUsed() >= APP.config.maxAttempts) {
+    return renderLock("Preview limit reached", `This preview has already been used ${APP.config.maxAttempts} times on this device/browser.`);
+  }
+  if (APP.mode === "premium") {
+    if (premiumExpired()) {
+      return renderLock("This CBT session has expired.", "The official hard cutoff time has passed.");
+    }
+    if (!withinPremiumWindow()) {
+      return renderLanding(`<div class="banner">This premium session is not currently open. It becomes active at ${APP.config.examStartTime}.</div>`);
+    }
+    const existing = loadState();
+    if (existing?.examCompleted) {
+      return renderLock("This attempt has already been used.", "A completed premium attempt cannot be reopened or restarted.");
+    }
+  }
+
+  let sessionQuestions;
+  try {
+    sessionQuestions = buildSessionQuestions(gradeLevel);
+  } catch (error) {
+    return renderLanding(`<div class="banner">${error.message}</div>`);
+  }
+
+  const attemptNumber = APP.mode === "preview" ? attemptsUsed() + 1 : 1;
+  initFreshState(attemptNumber);
+  if (APP.mode === "preview") {
+    localStorage.setItem(`${APP.key}_attempts`, String(attemptNumber));
+  }
+  APP.state.candidateName = name;
+  APP.state.gradeLevel = gradeLevel;
+  APP.state.questions = sessionQuestions;
+  APP.state.startedAt = nowMs();
+  APP.state.endAt = computeEndTime(APP.state.startedAt);
+  APP.state.visited[0] = true;
+  saveState();
+  renderExam();
+}
+
+function answeredCount() {
+  return Object.keys(APP.state.answers).length;
+}
+
+function unansweredCount() {
+  return APP.state.questions.length - answeredCount();
+}
+
+function currentQuestion() {
+  return APP.state.questions[APP.state.currentIndex];
+}
+
+function paletteStatus(index) {
+  if (index === APP.state.currentIndex) return "current";
+  if (APP.state.answers[index] !== undefined) return "answered";
+  if (APP.state.visited[index]) return "visited";
+  return "notVisited";
+}
+
+function goToQuestion(index) {
+  APP.state.currentIndex = index;
+  APP.state.visited[index] = true;
+  saveState();
+  renderExam();
+}
+
+function selectAnswer(index) {
+  APP.state.answers[APP.state.currentIndex] = index;
+  saveState();
+  renderExam();
+}
+
+function submitExam(trigger = "manual") {
+  if (APP.state.examCompleted) return;
+  APP.state.examCompleted = true;
+  APP.state.submittedAt = nowMs();
+  APP.state.reviewEndAt = APP.mode === "premium" ? computeReviewEnd(APP.state.submittedAt) : null;
+  if (APP.mode === "premium") {
+    APP.state.completedLock = true;
+  }
+  saveState();
+  closeModal();
+  renderResults(trigger);
+}
+
+function scoreSession() {
+  let correct = 0;
+  const items = APP.state.questions.map((question, index) => {
+    const selectedIndex = APP.state.answers[index];
+    const isCorrect = selectedIndex === question.correctOptionIndex;
+    if (isCorrect) correct += 1;
+    return {
+      index,
+      question,
+      selectedIndex,
+      isCorrect,
+      unanswered: selectedIndex === undefined,
+    };
+  });
+  const wrong = items.filter(item => !item.unanswered && !item.isCorrect).length;
+  const unanswered = items.filter(item => item.unanswered).length;
+  const scorePct = percent(correct, APP.state.questions.length);
+  return { correct, wrong, unanswered, scorePct, classification: classify(scorePct), items };
+}
+
+function updateTimerText() {
+  if (!$("timer")) return;
+  const timeLeft = APP.state.examCompleted ? 0 : APP.state.endAt - nowMs();
+  $("timer").textContent = formatTime(timeLeft);
+  if (!$("timeRemainingText")) return;
+  $("timeRemainingText").textContent = formatTime(timeLeft);
+}
+
+function tick() {
+  if (!APP.state) return;
+  if (APP.mode === "premium" && premiumExpired()) {
+    if (!APP.state.examCompleted) {
+      submitExam("hard-cutoff");
+      return;
+    }
+    renderLock("This CBT session has expired.", "The review window and session access are now closed.");
+    return;
+  }
+  if (!APP.state.examCompleted) {
+    updateTimerText();
+    if (nowMs() >= APP.state.endAt) {
+      submitExam("timer");
+      return;
+    }
+  }
+}
+
+function bindExamActions() {
+  $("prevBtn").onclick = () => goToQuestion(Math.max(0, APP.state.currentIndex - 1));
+  $("nextBtn").onclick = () => goToQuestion(Math.min(APP.state.questions.length - 1, APP.state.currentIndex + 1));
+  $("finishBtn").onclick = () => openSubmitModal();
+}
+
+function renderExam() {
+  $("landing").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("examView").classList.remove("hidden");
+
+  $("candidateMetric").textContent = APP.state.candidateName;
+  $("gradeMetric").textContent = APP.state.gradeLevel;
+  $("progressMetric").textContent = `${answeredCount()}/${APP.state.questions.length} Answered`;
+  updateTimerText();
+
+  const q = currentQuestion();
+  $("questionPrompt").textContent = q.question;
+  const optionsHtml = q.shuffledOptions.map((option, index) => {
+    const checked = APP.state.answers[APP.state.currentIndex] === index ? "checked" : "";
+    const selected = checked ? "selected" : "";
+    return `
+      <label class="option ${selected}">
+        <input type="radio" name="answer" value="${index}" ${checked}>
+        <div>
+          <strong>${String.fromCharCode(65 + index)}.</strong>
+          <span>${option.text}</span>
+        </div>
+      </label>`;
+  }).join("");
+  $("optionList").innerHTML = optionsHtml;
+  [...document.querySelectorAll('input[name="answer"]')].forEach(input => {
+    input.addEventListener("change", (event) => selectAnswer(Number(event.target.value)));
+  });
+
+  $("prevBtn").disabled = APP.state.currentIndex === 0;
+  $("nextBtn").disabled = APP.state.currentIndex === APP.state.questions.length - 1;
+
+  $("paletteGrid").innerHTML = APP.state.questions.map((_, index) => {
+    const status = paletteStatus(index);
+    const className = status === "notVisited" ? "" : status;
+    return `<button class="pill ${className}" data-index="${index}">${index + 1}</button>`;
+  }).join("");
+  [...document.querySelectorAll(".pill")].forEach(button => {
+    button.addEventListener("click", () => goToQuestion(Number(button.dataset.index)));
+  });
+
+  bindExamActions();
+  clearInterval(APP.timerId);
+  APP.timerId = setInterval(tick, 1000);
+}
+
+function openSubmitModal() {
+  const unanswered = unansweredCount();
+  $("summaryTotal").textContent = APP.state.questions.length;
+  $("summaryAnswered").textContent = answeredCount();
+  $("summaryUnanswered").textContent = unanswered;
+  $("summaryTime").textContent = formatTime(APP.state.endAt - nowMs());
+  $("submitModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("submitModal").classList.add("hidden");
+}
+
+function renderResults(trigger = "manual") {
+  clearInterval(APP.timerId);
+  const summary = scoreSession();
+
+  if (APP.mode === "premium") {
+    const reviewExpired = APP.state.reviewEndAt && nowMs() >= APP.state.reviewEndAt;
+    if (premiumExpired() || reviewExpired) {
+      return renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+    }
+  }
+
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("resultView").classList.remove("hidden");
+
+  $("resultName").textContent = APP.state.candidateName;
+  $("resultGrade").textContent = APP.state.gradeLevel;
+  $("resultScore").textContent = `${summary.correct}/${APP.state.questions.length}`;
+  $("resultPercent").textContent = `${summary.scorePct}%`;
+  $("resultClass").textContent = summary.classification;
+  $("metricCorrect").textContent = summary.correct;
+  $("metricWrong").textContent = summary.wrong;
+  $("metricUnanswered").textContent = summary.unanswered;
+  $("metricSubmitted").textContent = formatDateTime(APP.state.submittedAt);
+  $("resultTrigger").textContent = trigger === "manual"
+    ? "Submitted successfully."
+    : trigger === "timer"
+      ? "Auto-submitted when the personal timer reached 00:00."
+      : "Auto-submitted because the premium hard cutoff was reached.";
+
+  const reviewNote = APP.mode === "premium"
+    ? `Review access ends at ${formatDateTime(APP.state.reviewEndAt)}.`
+    : "Preview review remains available until you restart.";
+  $("reviewMeta").textContent = reviewNote;
+
+  $("reviewList").innerHTML = summary.items.map((item, idx) => {
+    const selectedLabel = item.unanswered ? "Unanswered" : `${String.fromCharCode(65 + item.selectedIndex)}. ${item.question.shuffledOptions[item.selectedIndex].text}`;
+    const correctLabel = `${String.fromCharCode(65 + item.question.correctOptionIndex)}. ${item.question.shuffledOptions[item.question.correctOptionIndex].text}`;
+    return `
+      <article class="reviewItem">
+        <h4>Question ${idx + 1}</h4>
+        <p>${item.question.question}</p>
+        <div class="choiceTag ${item.isCorrect ? "correct" : item.unanswered ? "missed" : "wrong"}">Your answer: ${selectedLabel}</div>
+        <div class="choiceTag correct">Correct answer: ${correctLabel}</div>
+        <p class="small"><strong>Explanation:</strong> ${item.question.explanation}</p>
+      </article>
+    `;
+  }).join("");
+
+  if (APP.mode === "premium") {
+    clearInterval(APP.reviewTimerId);
+    APP.reviewTimerId = setInterval(() => {
+      if (premiumExpired() || nowMs() >= APP.state.reviewEndAt) {
+        clearInterval(APP.reviewTimerId);
+        renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+      } else {
+        $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+      }
+    }, 1000);
+    $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+    $("reviewCountdownWrap").classList.remove("hidden");
+  } else {
+    $("reviewCountdownWrap").classList.add("hidden");
+  }
+
+  $("restartPreview").classList.toggle("hidden", APP.mode !== "preview");
+  $("restartPreview").onclick = () => {
+    if (APP.mode !== "preview") return;
+    closeModal();
+    clearPreviewSession();
+    APP.state = null;
+    renderLanding('<div class="notice"><strong>Preview reset:</strong> you can start another attempt while attempts remain.</div>');
+  };
+}
+
+function resumeState() {
+  const saved = loadState();
+  if (!saved) return false;
+  APP.state = saved;
+
+  if (APP.mode === "premium" && premiumExpired()) {
+    return renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+  }
+
+  if (APP.state.examCompleted) {
+    return renderResults("manual");
+  }
+
+  renderExam();
+  return true;
+}
+
+function enforcePremiumEntryRules() {
+  if (APP.mode !== "premium") return false;
+  if (premiumExpired()) {
+    renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+    return true;
+  }
+  const existing = loadState();
+  if (existing?.examCompleted) {
+    APP.state = existing;
+    const reviewExpired = !existing.reviewEndAt || nowMs() >= existing.reviewEndAt || premiumExpired();
+    if (reviewExpired) {
+      renderLock("This attempt has already been used.", "The premium session has already been completed and cannot be reopened.");
+      return true;
+    }
+    renderResults("manual");
+    return true;
+  }
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("appTitle").textContent = APP.config.platformHeader;
+  $("courseTitle").textContent = APP.config.courseTitle;
+  $("createdBy").textContent = APP.config.createdBy;
+  $("poweredBy").textContent = APP.config.poweredBy;
+  $("modeBadge").textContent = APP.mode === "preview" ? "Review Version" : "Premium Version";
+  $("candidateMinutes").textContent = String(APP.config.candidateMinutes);
+  $("reviewMinutes").textContent = String(APP.config.reviewMinutes);
+  $("startBtn").onclick = startExam;
+  $("closeModalBtn").onclick = closeModal;
+  $("confirmSubmitBtn").onclick = () => submitExam("manual");
+
+  if (enforcePremiumEntryRules()) return;
+  if (resumeState()) return;
+
+  renderLanding();
+
+  history.pushState(null, "", location.href);
+  window.addEventListener("popstate", () => history.pushState(null, "", location.href));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && APP.state && !APP.state.examCompleted) tick();
+  });
+});
+</script>
+</body>
+</html>
